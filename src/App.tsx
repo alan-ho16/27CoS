@@ -1,14 +1,20 @@
 import './App.css';
 import { useState } from 'react';
 import { TutorialBattle } from './components/TutorialBattle';
-
-type Screen = 'menu' | 'login' | 'register' | 'tutorial';
+import { TowerMap } from './components/TowerMap';
+import type { Room, TowerLevel } from './data/chambers';
+type Screen = 'menu' | 'login' | 'register' | 'tower' | 'battle' | 'tutorial';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('menu');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loggedInUser, setLoggedInUser] = useState<string | null>(null);
+  const [activeSelection, setActiveSelection] = useState<{
+    level: TowerLevel;
+    room: Room;
+  } | null>(null);
+  const [clearedRoomIds, setClearedRoomIds] = useState<number[]>([]);
 
   const handleAuthSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -20,11 +26,22 @@ export default function App() {
     setPassword('');
     setCurrentScreen('menu');
   };
+  // Track which level & room the player is currently inside
+
+  // Source of truth for progression (array of cleared Room IDs, 1–27)
+
+  const markRoomCleared = (roomId: number) => {
+    setClearedRoomIds((prev) =>
+      prev.includes(roomId) ? prev : [...prev, roomId],
+    );
+  };
+  const isMenuScreen =
+    currentScreen === 'menu' ||
+    currentScreen === 'login' ||
+    currentScreen === 'register';
 
   return (
-    <div
-      className={`app-container ${currentScreen !== 'tutorial' ? 'menu-view' : ''}`}
-    >
+    <div className={`app-container ${isMenuScreen ? 'menu-view' : ''}`}>
       {/* MAIN MENU */}
       {currentScreen === 'menu' && (
         <div className="screen-stack">
@@ -36,8 +53,11 @@ export default function App() {
             </p>
           )}
 
-          <button type="button" onClick={() => setCurrentScreen('tutorial')}>
+          <button type="button" onClick={() => setCurrentScreen('tower')}>
             New Game
+          </button>
+          <button type="button" onClick={() => setCurrentScreen('tutorial')}>
+            Tutorial
           </button>
 
           {!loggedInUser ? (
@@ -109,7 +129,39 @@ export default function App() {
           </button>
         </form>
       )}
+      {currentScreen === 'tower' && (
+        <TowerMap
+          clearedRoomIds={clearedRoomIds}
+          onBack={() => setCurrentScreen('menu')}
+          onSelectRoom={(level, room) => {
+            setActiveSelection({ level, room });
+            setCurrentScreen('battle');
+          }}
+        />
+      )}
+      {/* ROOM BATTLE SCREEN */}
+      {currentScreen === 'battle' && activeSelection && (
+        <div className="screen-stack">
+          <h2>
+            {activeSelection.level.title} — {activeSelection.room.name}
+          </h2>
+          <p>{activeSelection.room.description}</p>
 
+          <button
+            type="button"
+            onClick={() => {
+              markRoomCleared(activeSelection.room.id);
+              setCurrentScreen('tower');
+            }}
+          >
+            Complete Room (Test Clear)
+          </button>
+
+          <button type="button" onClick={() => setCurrentScreen('tower')}>
+            Retreat to Tower
+          </button>
+        </div>
+      )}
       {/* NEW GAME / TUTORIAL SCREEN */}
       {currentScreen === 'tutorial' && (
         <TutorialBattle onExit={() => setCurrentScreen('menu')} />
