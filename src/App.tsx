@@ -3,7 +3,15 @@ import { useState } from 'react';
 import { TutorialBattle } from './components/TutorialBattle';
 import { TowerMap } from './components/TowerMap';
 import type { Room, TowerLevel } from './data/chambers';
-type Screen = 'menu' | 'login' | 'register' | 'tower' | 'battle' | 'tutorial';
+import { EquipmentScreen } from './components/EquipmentScreen';
+type Screen =
+  | 'menu'
+  | 'login'
+  | 'register'
+  | 'tower'
+  | 'battle'
+  | 'equipment'
+  | 'tutorial';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('menu');
@@ -25,6 +33,13 @@ export default function App() {
     setUsername('');
     setPassword('');
     setCurrentScreen('menu');
+  };
+
+  const handleLogout = () => {
+    setLoggedInUser(null);
+    if (currentScreen === 'equipment') {
+      setCurrentScreen('menu');
+    }
   };
   // Track which level & room the player is currently inside
 
@@ -56,6 +71,11 @@ export default function App() {
           <button type="button" onClick={() => setCurrentScreen('tower')}>
             New Game
           </button>
+          {loggedInUser && ( // Only show Equipment button when a player is logged in
+            <button type="button" onClick={() => setCurrentScreen('equipment')}>
+              Equipment
+            </button>
+          )}
           <button type="button" onClick={() => setCurrentScreen('tutorial')}>
             Tutorial
           </button>
@@ -73,7 +93,7 @@ export default function App() {
               </button>
             </>
           ) : (
-            <button type="button" onClick={() => setLoggedInUser(null)}>
+            <button type="button" onClick={handleLogout}>
               Logout
             </button>
           )}
@@ -129,6 +149,7 @@ export default function App() {
           </button>
         </form>
       )}
+      {/* TOWER MAP SCREEN */}
       {currentScreen === 'tower' && (
         <TowerMap
           clearedRoomIds={clearedRoomIds}
@@ -139,6 +160,25 @@ export default function App() {
           }}
         />
       )}
+      {/* EQUIPMENT & INVENTORY SCREEN */}
+      {currentScreen === 'equipment' &&
+        (loggedInUser ? (
+          <EquipmentScreen
+            playerId={1}
+            maxSlots={40}
+            onBack={() => setCurrentScreen('menu')}
+          />
+        ) : (
+          <div className="screen-stack">
+            <p>Sign in or create an account to view equipment.</p>
+            <button type="button" onClick={() => setCurrentScreen('login')}>
+              Login
+            </button>
+            <button type="button" onClick={() => setCurrentScreen('menu')}>
+              Back to Menu
+            </button>
+          </div>
+        ))}
       {/* ROOM BATTLE SCREEN */}
       {currentScreen === 'battle' && activeSelection && (
         <div className="screen-stack">
