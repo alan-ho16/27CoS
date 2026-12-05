@@ -1,0 +1,123 @@
+id: 1
+name: Definitely Not Rusty Shortsword
+description: A light blade with modest striking power. Unless??? 
+item_type: equipment
+element_id: null
+hp: 10
+attack: -1
+def: 0
+element_value: 0
+heal: 0
+image_url: /item/iron_shortsword.png
+
+---
+
+id: 2
+name: Padded Buckler
+description: A compact shield that reinforces defense and max health.
+item_type: equipment
+element_id: null
+hp: 20
+attack: 0
+def: 5
+element_value: 0
+heal: 0
+image_url: /item/padded_buckler.png
+
+---
+
+id: 3
+name: Minor Healing Draught
+description: Restores a small amount of health when consumed.
+item_type: consumable
+element_id: null
+hp: 0
+attack: 0
+def: 0
+element_value: 0
+heal: 6
+image_url: /item/minor_healing_draught.png
+
+---
+
+id: 4
+name: Ember Edge
+description: A blade carrying physical strike power and elemental force.
+item_type: equipment
+element_id: 1
+hp: 0
+attack: 7
+def: 0
+element_value: 5
+heal: 0
+image_url: /item/ember_edge.png
+
+---
+
+id: 5
+name: Ironclad Hauberk
+description: Reinforced mail that raises vitality and physical guard.
+item_type: equipment
+element_id: null
+hp: 30
+attack: 0
+def: 9
+element_value: 0
+heal: 0
+image_url: /item/ironclad_hauberk.png
+
+---
+
+id: 6
+name: Stormcaller Greatsword
+description: Heavy weapon packing strong attack and elemental surge.
+item_type: equipment
+element_id: 2
+hp: 0
+attack: 10
+def: 0
+element_value: 7
+heal: 0
+image_url: /item/stormcaller_greatsword.png
+
+---
+
+id: 7
+name: Greater Elixir
+description: Restores a strong amount of health when used.
+item_type: consumable
+element_id: null
+hp: 0
+attack: 0
+def: 0
+element_value: 0
+heal: 17
+image_url: /item/greater_elixir.png
+
+---
+
+id: 8
+name: Astral Reaver
+description: High-tier weapon combining heavy attack and elemental power.
+item_type: equipment
+element_id: 3
+hp: 0
+attack: 14
+def: 0
+element_value: 11
+heal: 0
+image_url: /item/astral_reaver.png
+
+---
+
+id: 9
+name: Titan Bastion
+description: Very legendary armor granting substantial HP, defense, and ward.
+item_type: equipment
+element_id: 3
+hp: 80
+attack: 0
+def: 14
+element_value: 6
+heal: 0
+image_url: /item/titan_bastion.png

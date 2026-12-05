@@ -1,0 +1,188 @@
+/* Main Screen Container */
+.screenStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  color: #e2e8f0;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+/* Header & Top Controls */
+.screenHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #334155;
+}
+
+.screenHeader h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+/* Status Banner */
+.statusMessage {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  font-size: 0.9rem;
+}
+
+/* Two-Column Grid Layout */
+.loadoutColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .loadoutColumns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Column Panels */
+.equippedColumn,
+.inventoryColumn {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
+}
+
+.equippedColumn {
+  border-top: 3px solid #f59e0b; /* Gold accent for active loadout */
+}
+
+.inventoryColumn {
+  border-top: 3px solid #64748b; /* Slate accent for storage */
+}
+
+.equippedColumn h3,
+.inventoryColumn h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+/* Equipment List & Rows */
+.equipmentList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.equipmentRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.equipmentRow:hover {
+  border-color: #475569;
+  background-color: #131c31;
+}
+
+.itemDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.itemDetails strong {
+  font-size: 0.95rem;
+  color: #f8fafc;
+}
+
+.equippedBadge {
+  color: #fbbf24;
+  margin-right: 0.25rem;
+}
+
+.itemDetails p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+/* Action Buttons */
+.equipmentActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.button {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 5px;
+  border: 1px solid #475569;
+  background-color: #334155;
+  color: #f8fafc;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+  background-color: #475569;
+  border-color: #64748b;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.useButton {
+  background-color: #059669;
+  border-color: #10b981;
+}
+
+.useButton:hover:not(:disabled) {
+  background-color: #10b981;
+  border-color: #34d399;
+}
+
+.backButton {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+/* Empty & Loading States */
+.emptyText {
+  margin: 0;
+  color: #94a3b8;
+  font-style: italic;
+  font-size: 0.9rem;
+}
