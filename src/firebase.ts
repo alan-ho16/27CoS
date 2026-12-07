@@ -1,11 +1,12 @@
 import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
-import { getFunctions } from 'firebase/functions';
 
 const projectId = import.meta.env.VITE_FIREBASE_PROJECT_ID;
 
-// Only initialize Firebase when a project is actually configured.
-const app = projectId
+export const isFirebaseConfigured = Boolean(projectId);
+
+const app = isFirebaseConfigured
   ? initializeApp({
       apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
       authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -16,5 +17,5 @@ const app = projectId
     })
   : null;
 
-export const db = app ? getFirestore(app) : (null as never);
-export const functions = app ? getFunctions(app) : (null as never);
+export const auth = app ? getAuth(app) : null;
+export const db = app ? getFirestore(app) : null;

@@ -9,7 +9,7 @@ import type { EquipmentItem } from '../types/equipment';
 import styles from './EquipmentScreen.module.css';
 
 interface EquipmentScreenProps {
-  playerId: number;
+  playerId: number | string;
   maxSlots?: number;
   onBack?: () => void;
 }
@@ -60,13 +60,13 @@ export function EquipmentScreen({
   const equippedCount = equippedItems.length;
 
   const isConsumable = (item: EquipmentItem) =>
-    item.item_type === 'potion' || item.item_type === 'consumable';
+    item.item_type === 'consumable';
 
   const formatEquipmentLabel = (item: EquipmentItem): string => {
     const mods = item.stat_modifiers ?? {};
     const hp = mods.hp ?? 0;
     const atk = mods.attack ?? 0;
-    const def = mods.defense ?? 0;
+    const def = mods.def ?? mods.defense ?? 0;
     const heal = mods.heal ?? 0;
     const elemVal = mods.element_value ?? 0;
 
@@ -81,12 +81,10 @@ export function EquipmentScreen({
         }`,
     ].filter(Boolean);
 
-    const durationTag =
-      item.turn_duration != null ? ` [${item.turn_duration}t]` : '';
     const qty = item.quantity > 1 ? ` x${item.quantity}` : '';
     const suffix = stats.length > 0 ? ` (${stats.join(' / ')})` : '';
 
-    return `${item.name}${qty}${suffix}${durationTag}`;
+    return `${item.name}${qty}${suffix}`;
   };
 
   const handleToggleEquip = async (item: EquipmentItem) => {
@@ -176,19 +174,32 @@ export function EquipmentScreen({
   ) => (
     <li key={item.inventory_id} className={styles.equipmentRow}>
       <div className={styles.itemDetails}>
-        <strong>
-          {showEquippedBadgeInList && item.is_equipped && (
-            <span
-              className={styles.equippedBadge}
-              aria-label="Equipped"
-              title="Equipped"
-            >
-              ★{' '}
-            </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+          {item.image_url && (
+            <img
+              src={item.image_url}
+              alt={item.name}
+              width={36}
+              height={36}
+              style={{ objectFit: 'contain', borderRadius: '4px' }}
+            />
           )}
-          {formatEquipmentLabel(item)}
-        </strong>
-        <p>{item.description}</p>
+          <div>
+            <strong>
+              {showEquippedBadgeInList && item.is_equipped && (
+                <span
+                  className={styles.equippedBadge}
+                  aria-label="Equipped"
+                  title="Equipped"
+                >
+                  ★{' '}
+                </span>
+              )}
+              {formatEquipmentLabel(item)}
+            </strong>
+            <p>{item.description}</p>
+          </div>
+        </div>
       </div>
 
       <div className={styles.equipmentActions}>
