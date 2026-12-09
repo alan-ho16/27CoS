@@ -5,7 +5,7 @@ import {
   fetchPlayerInventory,
   setInventoryEquipped,
 } from '../api/equipment';
-import type { EquipmentItem } from '../types/equipment';
+import type { EquipmentItem } from '../types/data_structures';
 import styles from './EquipmentScreen.module.css';
 
 interface EquipmentScreenProps {

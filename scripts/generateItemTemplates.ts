@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 export interface StatModifiers {
   hp: number;
@@ -74,7 +74,9 @@ function parseItemType(raw: string | undefined, itemName: string): ItemType {
   );
 }
 
-function createItemTemplates(filePath = 'items.txt'): GeneratedItemTemplate[] {
+function createItemTemplates(
+  filePath: string | URL,
+): GeneratedItemTemplate[] {
   const content = readFileSync(filePath, 'utf8');
   const blocks = content
     .split(/\n\s*---\s*\n/g)
@@ -152,10 +154,25 @@ function createItemTemplates(filePath = 'items.txt'): GeneratedItemTemplate[] {
   });
 }
 
-const templates = createItemTemplates('items.txt');
+const candidateInputs = [
+  new URL('../src/data/items.txt', import.meta.url),
+  new URL('../items.txt', import.meta.url),
+  new URL('./items.txt', import.meta.url),
+];
+
+const inputUrl = candidateInputs.find((url) => existsSync(url));
+if (!inputUrl) {
+  throw new Error(
+    'Could not find items.txt in src/data/, project root, or scripts/.',
+  );
+}
+
+const outputUrl = new URL('../src/data/item_templates.json', import.meta.url);
+const templates = createItemTemplates(inputUrl);
+
 writeFileSync(
-  'item_templates.json',
+  outputUrl,
   `${JSON.stringify(templates, null, 2)}\n`,
   'utf8',
 );
-console.log(`Wrote ${templates.length} items to item_templates.json`);
+console.log(`Wrote ${templates.length} items to src/data/item_templates.json`);

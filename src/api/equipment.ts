@@ -1,127 +1,34 @@
-import { collection, getDocs, query, where } from 'firebase/firestore';
-import { httpsCallable } from 'firebase/functions';
-import { db, functions } from '../firebase';
-import type { EquipmentItem } from '../types/equipment';
+import {
+  collection,
+  doc,
+  getDocs,
+  query,
+  runTransaction,
+  updateDoc,
+  where,
+} from 'firebase/firestore';
+import rawItemTemplates from '../data/item_templates.json';
+import { db, isFirebaseConfigured } from '../firebase';
+import type { EquipmentItem, ItemTemplate } from '../types/data_structures';
 
-interface SetInventoryEquippedInput {
-  playerId: number;
-  inventoryId: string;
-  isEquipped: boolean;
-}
+const ITEM_TEMPLATES = rawItemTemplates as ItemTemplate[];
 
-interface ConsumeInventoryItemInput {
-  playerId: number;
-  inventoryId: string;
-}
-
-export function createMockInventory(playerId: number): EquipmentItem[] {
-  return [
-    {
-      inventory_id: 'inv-1',
-      item_id: 101,
-      player_id: playerId,
-      name: 'Sunfire Blade',
-      description: 'A warm longsword etched with solar runes.',
-      item_type: 'equipment',
-      rarity: 3,
-      element_id: 1,
-      stat_modifiers: {
-        attack: 14,
-        element_value: 8,
-      },
-      is_equipped: true,
-      quantity: 1,
-    },
-    {
-      inventory_id: 'inv-2',
-      item_id: 102,
-      player_id: playerId,
-      name: 'Aegis Wardplate',
-      description: 'Reinforced chestplate that absorbs heavy blows.',
-      item_type: 'equipment',
-      rarity: 3,
-      element_id: 4,
-      stat_modifiers: {
-        hp: 30,
-        defense: 11,
-        element_value: 5,
-      },
-      is_equipped: true,
-      quantity: 1,
-    },
-    {
-      inventory_id: 'inv-3',
-      item_id: 201,
-      player_id: playerId,
-      name: 'Crimson Draught',
-      description: 'Restores HP immediately when consumed.',
-      item_type: 'consumable',
-      rarity: 1,
-      element_id: null,
-      stat_modifiers: {
-        heal: 45,
-      },
-      is_equipped: true,
-      quantity: 3,
-    },
-    {
-      inventory_id: 'inv-4',
-      item_id: 202,
-      player_id: playerId,
-      name: 'Stormsurge Tonic',
-      description: 'Boosts attack and shock power for 3 turns.',
-      item_type: 'consumable',
-      rarity: 2,
-      element_id: 3,
-      stat_modifiers: {
-        attack: 6,
-        element_value: 12,
-      },
-      is_equipped: false,
-      quantity: 2,
-    },
-    {
-      inventory_id: 'inv-5',
-      item_id: 105,
-      player_id: playerId,
-      name: 'Whispering Ring',
-      description: 'Light band that sharpens strikes and vitality.',
-      item_type: 'equipment',
-      rarity: 2,
-      element_id: null,
-      stat_modifiers: {
-        hp: 15,
-        attack: 4,
-      },
-      is_equipped: false,
-      quantity: 1,
-    },
-    {
-      inventory_id: 'inv-6',
-      item_id: 203,
-      player_id: playerId,
-      name: 'Vitality Vial',
-      description: 'A small flask of restorative essence.',
-      item_type: 'consumable',
-      rarity: 1,
-      element_id: null,
-      stat_modifiers: {
-        heal: 25,
-      },
-      is_equipped: false,
-      quantity: 1,
-    },
-  ];
-}
-
-function hasFirebaseProjectConfig(): boolean {
-  return Boolean(import.meta.env.VITE_FIREBASE_PROJECT_ID);
+export function createMockInventory(
+  playerId: number | string,
+): EquipmentItem[] {
+  return ITEM_TEMPLATES.slice(0, 6).map((template, index) => ({
+    ...template,
+    inventory_id: `inv-${template.item_id}`,
+    player_id: playerId,
+    is_equipped: index < 3,
+    quantity: template.item_type === 'consumable' ? 3 : 1,
+  }));
 }
 
 export async function fetchPlayerInventory(
-  playerId: number,
+  playerId: number | string,
 ): Promise<EquipmentItem[]> {
-  if (!hasFirebaseProjectConfig()) {
+  if (!isFirebaseConfigured || !db) {
     return createMockInventory(playerId);
   }
 
@@ -147,6 +54,7 @@ export async function fetchPlayerInventory(
         player_id: data.player_id ?? playerId,
         element_id: data.element_id ?? null,
         stat_modifiers: data.stat_modifiers ?? {},
+        image_url: data.image_url ?? `/item/item_${data.item_id}.png`,
       };
     });
   } catch {
@@ -155,40 +63,67 @@ export async function fetchPlayerInventory(
 }
 
 export async function setInventoryEquipped(
-  playerId: number,
+  playerId: number | string,
   inventoryId: string,
   isEquipped: boolean,
 ): Promise<void> {
-  if (!hasFirebaseProjectConfig()) {
+  if (!isFirebaseConfigured || !db) {
     return;
   }
 
-  try {
-    const callSetEquipped = httpsCallable<SetInventoryEquippedInput, void>(
-      functions,
-      'setInventoryEquipped',
-    );
-    await callSetEquipped({ playerId, inventoryId, isEquipped });
-  } catch {
-    // Allow local UI interaction to proceed when running without deployed callable functions
-  }
+  const itemRef = doc(db, 'players', String(playerId), 'inventory', inventoryId);
+  await updateDoc(itemRef, { is_equipped: isEquipped });
 }
 
 export async function consumeInventoryItem(
-  playerId: number,
+  playerId: number | string,
   inventoryId: string,
 ): Promise<void> {
-  if (!hasFirebaseProjectConfig()) {
+  if (!isFirebaseConfigured || !db) {
     return;
   }
 
-  try {
-    const callConsumeItem = httpsCallable<ConsumeInventoryItemInput, void>(
-      functions,
-      'consumeInventoryItem',
-    );
-    await callConsumeItem({ playerId, inventoryId });
-  } catch {
-    // Allow local UI interaction to proceed when running without deployed callable functions
+  const itemRef = doc(db, 'players', String(playerId), 'inventory', inventoryId);
+  await runTransaction(db, async (tx) => {
+    const snap = await tx.get(itemRef);
+    if (!snap.exists()) return;
+
+    const currentQty = Number(snap.data().quantity ?? 0);
+    if (currentQty <= 1) {
+      tx.delete(itemRef);
+    } else {
+      tx.update(itemRef, { quantity: currentQty - 1 });
+    }
+  });
+}
+
+export async function grantInventoryItem(
+  playerId: number | string,
+  itemId: number,
+  amount = 1,
+): Promise<void> {
+  if (!isFirebaseConfigured || !db) {
+    return;
   }
+
+  const template = ITEM_TEMPLATES.find((t) => t.item_id === itemId);
+  if (!template) return;
+
+  const inventoryId = `inv-${itemId}`;
+  const itemRef = doc(db, 'players', String(playerId), 'inventory', inventoryId);
+
+  await runTransaction(db, async (tx) => {
+    const snap = await tx.get(itemRef);
+    if (snap.exists()) {
+      const currentQty = Number(snap.data().quantity ?? 0);
+      tx.update(itemRef, { quantity: currentQty + amount });
+    } else {
+      tx.set(itemRef, {
+        ...template,
+        player_id: playerId,
+        is_equipped: false,
+        quantity: amount,
+      });
+    }
+  });
 }
