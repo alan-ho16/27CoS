@@ -1,0 +1,38 @@
+Firebase Console Checklist & Security Rules
+
+1. Authentication → Sign-in method: Enable Email/Password.
+2. Firestore Database: Create a database and paste these rules into the Rules tab (so each player can only edit their own profile/inventory while anyone signed in can read templates):
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /itemTemplates/{itemId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /monsterTemplates/{monsterId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /players/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      match /inventory/{inventoryId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}
+
+3. Environment variables: Add a .env file in the project root (and make sure .env is in .gitignore, while committing .env.example):
+VITE_FIREBASE_API_KEY=your-api-key
+VITE_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your-project-id
+VITE_FIREBASE_STORAGE_BUCKET=your-project.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=your-sender-id
+VITE_FIREBASE_APP_ID=your-app-id
+
+Note: While running seedTemplatesToFirestore() one time from your dev build, temporarily set allow write: if request.auth != null; on itemTemplates and monsterTemplates, then lock them back to allow write: if false; afterward.
+

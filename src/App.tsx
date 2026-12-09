@@ -1,59 +1,150 @@
 import './App.css';
-import { useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
+import {
+  loginPlayer,
+  logoutPlayer,
+  type PlayerProfile,
+  registerPlayer,
+  saveClearedRoom,
+  subscribeToPlayerAuth,
+} from './api/player';
+import { EquipmentScreen } from './components/EquipmentScreen';
+import { TowerMap } from './components/TowerMap';
 import { TutorialBattle } from './components/TutorialBattle';
+import type { Room, TowerLevel } from './data/chambers';
 
-type Screen = 'menu' | 'login' | 'register' | 'tutorial';
+type Screen =
+  | 'menu'
+  | 'login'
+  | 'register'
+  | 'tower'
+  | 'battle'
+  | 'equipment'
+  | 'tutorial';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('menu');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [loggedInUser, setLoggedInUser] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [isAuthBusy, setIsAuthBusy] = useState(false);
 
-  const handleAuthSubmit = (e: React.SubmitEvent) => {
+  const [player, setPlayer] = useState<PlayerProfile | null>(null);
+  const [activeSelection, setActiveSelection] = useState<{
+    level: TowerLevel;
+    room: Room;
+  } | null>(null);
+  const [clearedRoomIds, setClearedRoomIds] = useState<number[]>([]);
+
+  useEffect(() => {
+    return subscribeToPlayerAuth((profile) => {
+      setPlayer(profile);
+      setClearedRoomIds(profile?.clearedRoomIds ?? []);
+    });
+  }, []);
+
+  const handleAuthSubmit = async (
+    e: FormEvent<HTMLFormElement>,
+    mode: 'login' | 'register',
+  ) => {
     e.preventDefault();
     const trimmedUsername = username.trim();
     if (!trimmedUsername) return;
 
-    setLoggedInUser(trimmedUsername);
-    setUsername('');
-    setPassword('');
-    setCurrentScreen('menu');
+    setIsAuthBusy(true);
+    setAuthError(null);
+
+    try {
+      const profile =
+        mode === 'register'
+          ? await registerPlayer(trimmedUsername, password)
+          : await loginPlayer(trimmedUsername, password);
+
+      setPlayer(profile);
+      setClearedRoomIds(profile.clearedRoomIds);
+      setUsername('');
+      setPassword('');
+      setCurrentScreen('menu');
+    } catch (err: unknown) {
+      setAuthError(
+        err instanceof Error ? err.message : 'Authentication failed.',
+      );
+    } finally {
+      setIsAuthBusy(false);
+    }
   };
 
+  const handleLogout = async () => {
+    await logoutPlayer();
+    setPlayer(null);
+    setClearedRoomIds([]);
+    if (currentScreen === 'equipment') {
+      setCurrentScreen('menu');
+    }
+  };
+
+  const markRoomCleared = (roomId: number) => {
+    setClearedRoomIds((prev) =>
+      prev.includes(roomId) ? prev : [...prev, roomId],
+    );
+    if (player) {
+      void saveClearedRoom(player.uid, roomId);
+    }
+  };
+
+  const isMenuScreen =
+    currentScreen === 'menu' ||
+    currentScreen === 'login' ||
+    currentScreen === 'register';
+
   return (
-    <div
-      className={`app-container ${currentScreen !== 'tutorial' ? 'menu-view' : ''}`}
-    >
+    <div className={`app-container ${isMenuScreen ? 'menu-view' : ''}`}>
       {/* MAIN MENU */}
       {currentScreen === 'menu' && (
         <div className="screen-stack">
           <h1>27 Chambers of Sin</h1>
 
-          {loggedInUser && (
+          {player && (
             <p className="welcome-message">
-              Welcome back, <strong>{loggedInUser}</strong>!
+              Welcome back, <strong>{player.username}</strong>!
             </p>
           )}
 
-          <button type="button" onClick={() => setCurrentScreen('tutorial')}>
+          <button type="button" onClick={() => setCurrentScreen('tower')}>
             New Game
           </button>
+          {player && (
+            <button type="button" onClick={() => setCurrentScreen('equipment')}>
+              Equipment
+            </button>
+          )}
+          <button type="button" onClick={() => setCurrentScreen('tutorial')}>
+            Tutorial
+          </button>
 
-          {!loggedInUser ? (
+          {!player ? (
             <>
-              <button type="button" onClick={() => setCurrentScreen('login')}>
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthError(null);
+                  setCurrentScreen('login');
+                }}
+              >
                 Login
               </button>
               <button
                 type="button"
-                onClick={() => setCurrentScreen('register')}
+                onClick={() => {
+                  setAuthError(null);
+                  setCurrentScreen('register');
+                }}
               >
                 Create New Account
               </button>
             </>
           ) : (
-            <button type="button" onClick={() => setLoggedInUser(null)}>
+            <button type="button" onClick={handleLogout}>
               Logout
             </button>
           )}
@@ -62,8 +153,12 @@ export default function App() {
 
       {/* LOGIN SCREEN */}
       {currentScreen === 'login' && (
-        <form onSubmit={handleAuthSubmit} className="screen-stack">
+        <form
+          onSubmit={(e) => handleAuthSubmit(e, 'login')}
+          className="screen-stack"
+        >
           <h2>Login</h2>
+          {authError && <p role="alert">{authError}</p>}
           <input
             type="text"
             placeholder="Username"
@@ -73,12 +168,15 @@ export default function App() {
           />
           <input
             type="password"
-            placeholder="Password"
+            placeholder="Password (min 6 chars)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            minLength={6}
             required
           />
-          <button type="submit">Log In</button>
+          <button type="submit" disabled={isAuthBusy}>
+            {isAuthBusy ? 'Logging in...' : 'Log In'}
+          </button>
           <button type="button" onClick={() => setCurrentScreen('menu')}>
             Back to Menu
           </button>
@@ -87,8 +185,12 @@ export default function App() {
 
       {/* CREATE NEW ACCOUNT SCREEN */}
       {currentScreen === 'register' && (
-        <form onSubmit={handleAuthSubmit} className="screen-stack">
+        <form
+          onSubmit={(e) => handleAuthSubmit(e, 'register')}
+          className="screen-stack"
+        >
           <h2>Create New Account</h2>
+          {authError && <p role="alert">{authError}</p>}
           <input
             type="text"
             placeholder="Choose a Username"
@@ -98,19 +200,78 @@ export default function App() {
           />
           <input
             type="password"
-            placeholder="Choose a Password"
+            placeholder="Choose a Password (min 6 chars)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            minLength={6}
             required
           />
-          <button type="submit">Create Account</button>
+          <button type="submit" disabled={isAuthBusy}>
+            {isAuthBusy ? 'Creating account...' : 'Create Account'}
+          </button>
           <button type="button" onClick={() => setCurrentScreen('menu')}>
             Back to Menu
           </button>
         </form>
       )}
 
-      {/* NEW GAME / TUTORIAL SCREEN */}
+      {/* TOWER MAP SCREEN */}
+      {currentScreen === 'tower' && (
+        <TowerMap
+          clearedRoomIds={clearedRoomIds}
+          onBack={() => setCurrentScreen('menu')}
+          onSelectRoom={(level, room) => {
+            setActiveSelection({ level, room });
+            setCurrentScreen('battle');
+          }}
+        />
+      )}
+
+      {/* EQUIPMENT & INVENTORY SCREEN */}
+      {currentScreen === 'equipment' &&
+        (player ? (
+          <EquipmentScreen
+            playerId={player.uid}
+            maxSlots={40}
+            onBack={() => setCurrentScreen('menu')}
+          />
+        ) : (
+          <div className="screen-stack">
+            <p>Sign in or create an account to view equipment.</p>
+            <button type="button" onClick={() => setCurrentScreen('login')}>
+              Login
+            </button>
+            <button type="button" onClick={() => setCurrentScreen('menu')}>
+              Back to Menu
+            </button>
+          </div>
+        ))}
+
+      {/* ROOM BATTLE SCREEN */}
+      {currentScreen === 'battle' && activeSelection && (
+        <div className="screen-stack">
+          <h2>
+            {activeSelection.level.title} — {activeSelection.room.name}
+          </h2>
+          <p>{activeSelection.room.description}</p>
+
+          <button
+            type="button"
+            onClick={() => {
+              markRoomCleared(activeSelection.room.id);
+              setCurrentScreen('tower');
+            }}
+          >
+            Complete Room (Test Clear)
+          </button>
+
+          <button type="button" onClick={() => setCurrentScreen('tower')}>
+            Retreat to Tower
+          </button>
+        </div>
+      )}
+
+      {/* TUTORIAL SCREEN */}
       {currentScreen === 'tutorial' && (
         <TutorialBattle onExit={() => setCurrentScreen('menu')} />
       )}
