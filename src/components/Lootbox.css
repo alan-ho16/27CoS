@@ -1,0 +1,100 @@
+.lootbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  gap: 16px;
+}
+
+.box {
+  position: relative;
+  width: 96px;
+  height: 84px;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.lid {
+  position: relative;
+  z-index: 2;
+  width: 108px;
+  height: 22px;
+  margin-left: -6px;
+  background: #d9822b;
+  border: 2px solid #222;
+  border-radius: 4px;
+  transition: transform 0.3s ease;
+}
+
+.body {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 64px;
+  background: #f5a623;
+  border: 2px solid #222;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #222;
+}
+
+.lootbox[data-state='shaking'] .box {
+  animation: box-shake 0.15s infinite alternate;
+}
+
+.lootbox[data-state='opening'] .lid,
+.lootbox[data-state='reveal'] .lid {
+  transform: translateY(-22px) rotate(-18deg);
+}
+
+.lootbox[data-state='reveal'] .box {
+  opacity: 0.35;
+  transform: scale(0.9);
+}
+
+.prize {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 24px;
+  background: #1c1f26;
+  color: #fff;
+  border: 2px solid #f5a623;
+  border-radius: 8px;
+}
+
+.prize-counter {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.lootbox[data-state='reveal'] .prize {
+  display: flex;
+}
+
+.lootbox[data-state='disappear'] {
+  pointer-events: none;
+}
+
+.lootbox[data-state='disappear'] .box,
+.lootbox[data-state='disappear'] .prize {
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+@keyframes box-shake {
+  from {
+    transform: translateX(-5px) rotate(-3deg);
+  }
+  to {
+    transform: translateX(5px) rotate(3deg);
+  }
+}
