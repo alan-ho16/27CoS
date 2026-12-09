@@ -45,11 +45,10 @@ export interface GameState {
   monster_id: number | null;
   is_room_cleared: boolean;
   current_room: number;
-  cleared_room_ids?: number[];
+  player_id: number | string;
 }
 
 export interface PlayerDocument {
   username: string;
   player_state: PlayerState;
-  game_state: GameState;
 }

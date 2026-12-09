@@ -39,7 +39,11 @@ export default function App() {
   useEffect(() => {
     return subscribeToPlayerAuth((profile) => {
       setPlayer(profile);
-      setClearedRoomIds(profile?.clearedRoomIds ?? []);
+      // Where clearedRoomIds is initialized from profile
+      const clearedIds =
+      profile?.game_states.filter((room) => room.is_room_cleared)
+      .map((room) => room.current_room) ?? [];
+      setClearedRoomIds(clearedIds);
     });
   }, []);
 
@@ -61,7 +65,7 @@ export default function App() {
           : await loginPlayer(trimmedUsername, password);
 
       setPlayer(profile);
-      setClearedRoomIds(profile.clearedRoomIds);
+      setClearedRoomIds(profile.game_state.cleared_room_ids ?? []);
       setUsername('');
       setPassword('');
       setCurrentScreen('menu');
