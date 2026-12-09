@@ -5,23 +5,28 @@ erDiagram
         string password_hash
     }
 
-    GAME_SESSION {
-        int session_id PK
-        int user_id FK
-        int current_level
-        int current_room
-        boolean is_active
+    PLAYER_STATE {
+        int user_id PK_FK
+        int max_hp
+        int base_attack
+        int base_defense
+        int flee_penalty
+        int artifact_fragments
     }
 
-    PLAYER_STATE {
-        int player_id PK
-        int session_id FK
-        int current_hp
-        int max_hp
-        int defense
-        int intelligence
-        int speed
-        int flee_penalty
+    GAME_STATE {
+        int user_id PK
+        int monster_id FK
+        boolean is_room_cleared
+        int current_room
+    }
+
+    INVENTORY {
+        int inventory_id PK
+        int user_id FK
+        int item_id FK
+        boolean is_equipped
+        int quantity
     }
 
     ITEM_TEMPLATE {
@@ -32,47 +37,23 @@ erDiagram
         int rarity
         int element_id FK
         jsonb stat_modifiers
-        string image_url
-    }
-
-    INVENTORY {
-        int inventory_id PK
-        int player_id FK
-        int item_template_id FK
-        boolean is_equipped
-        int quantity
     }
 
     MONSTER_TEMPLATE {
         int monster_id PK
+        int element_id FK
         string name
         string description
+        string monster_class
         int base_hp
-        int base_def
-        int base_int
-        int base_speed
-        int element_id FK
-        jsonb definite_drops
-        string image_url
+        int base_attack
+        int base_defense
+        int max_heal_chances
     }
 
-    DUNGEON_ENCOUNTER {
-        int encounter_id PK
-        int session_id FK
-        int monster_template_id FK
-        int current_hp
-        int modified_def
-        int modified_speed
-        int treasure_box_rarity
-    }
-
-    COMBAT_STATE {
-        int combat_id PK
-        int session_id FK
-        int encounter_id FK
-        jsonb active_player_buffs
-        jsonb active_monster_debuffs
-        jsonb monster_charge_status
+    MONSTER_DROP {
+        int monster_id PK_FK
+        int item_id PK_FK
     }
 
     ELEMENT {
@@ -81,12 +62,11 @@ erDiagram
     }
 
     ELEMENT_MULTIPLIER_MATRIX {
-        int attacker_element_id FK
-        int defender_element_id FK
+        int attacker_element_id PK_FK
+        int defender_element_id PK_FK
         float multiplier
     }
 
-    %% Relationships
     USER ||--o{ GAME_SESSION : "creates"
     GAME_SESSION ||--|| PLAYER_STATE : "has (1-to-1)"
     GAME_SESSION ||--o{ DUNGEON_ENCOUNTER : "contains"
