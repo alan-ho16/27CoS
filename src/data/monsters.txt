@@ -1,0 +1,333 @@
+# ==========================================
+# MINIONS (Combat Power: 60 - 100)
+# ==========================================
+
+id: 1
+name: Dustmite
+description: Scuttling vermin that nibbles at stray rations and floor cracks.
+base_hp: 120
+base_attack: 230
+base_def: 22
+element_id: none
+definite_drops: 101
+image_url: /monster/monster_1.png
+
+---
+
+id: 2
+name: Bog Leech
+description: Damp crawler clinging to sunken roots in shallow marsh water.
+base_hp: 150
+base_attack: 25
+base_def: 25
+element_id: 2
+definite_drops: 102
+image_url: /monster/monster_2.png
+
+---
+
+id: 3
+name: Cinder Spark
+description: Flickering ember sprite darting between charred timber and ash.
+base_hp: 100
+base_attack: 36
+base_def: 20
+element_id: 1
+definite_drops: 103
+image_url: /monster/monster_3.png
+
+---
+
+id: 4
+name: Scrap Hatchling
+description: Tiny clockwork crawler assembled from discarded gears and springs.
+base_hp: 140
+base_attack: 26
+base_def: 34
+element_id: none
+definite_drops: 104
+image_url: /monster/monster_4.png
+
+---
+
+id: 5
+name: Frost Pebbling
+description: Chilled stone fragment that hops along icy cavern ledges.
+base_hp: 160
+base_attack: 24
+base_def: 36
+element_id: 3
+definite_drops: 105
+image_url: /monster/monster_5.png
+
+---
+
+id: 6
+name: Thorn Skitter
+description: Bristle-backed runner darting through dense bramble thickets.
+base_hp: 130
+base_attack: 35
+base_def: 27
+element_id: 2
+definite_drops: 102, 106
+image_url: /monster/monster_6.png
+
+---
+
+id: 7
+name: Ash Wisp
+description: Drifting soot spirit that brushes past travelers with warm static.
+base_hp: 110
+base_attack: 42
+base_def: 25
+element_id: 1
+definite_drops: 103, 107
+image_url: /monster/monster_7.png
+
+---
+
+id: 8
+name: Rime Gnawer
+description: Frost-furred burrower that snaps at ankles in freezing tunnels.
+base_hp: 150
+base_attack: 36
+base_def: 34
+element_id: 3
+definite_drops: 105, 108
+image_url: /monster/monster_8.png
+
+---
+
+id: 9
+name: Copper Beetle
+description: Heavy-shelled scavenger with a gleaming bronze carapace.
+base_hp: 180
+base_attack: 38
+base_def: 42
+element_id: none
+definite_drops: 104, 109
+image_url: /monster/monster_9.png
+
+---
+
+# ==========================================
+# ELITES (Combat Power: 250 - 400)
+# ==========================================
+
+id: 10
+name: Mirehound
+description: Bog-dwelling stalker coated in thick peat that shrugs off physical blows.
+base_hp: 500
+base_attack: 110
+base_def: 98
+element_id: 2
+definite_drops: 201, 202
+image_url: /monster/monster_10.png
+
+---
+
+id: 11
+name: Pyre Stalker
+description: Lean ash-hound prowling scorched ruins with blazing claws.
+base_hp: 460
+base_attack: 132
+base_def: 94
+element_id: 1
+definite_drops: 201, 203
+image_url: /monster/monster_11.png
+
+---
+
+id: 12
+name: Glacier Sentinel
+description: Towering frost-bound automaton guarding deep alpine passages.
+base_hp: 600
+base_attack: 105
+base_def: 115
+element_id: 3
+definite_drops: 201, 204
+image_url: /monster/monster_12.png
+
+---
+
+id: 13
+name: Ironjaw Construct
+description: Heavy-plated guardian built to patrol vaults with relentless force.
+base_hp: 650
+base_attack: 115
+base_def: 125
+element_id: none
+definite_drops: 201, 205
+image_url: /monster/monster_13.png
+
+---
+
+id: 14
+name: Fen Strider
+description: Long-limbed swamp predator that lunges cleanly through mud and reeds.
+base_hp: 520
+base_attack: 138
+base_def: 110
+element_id: 2
+definite_drops: 202, 206
+image_url: /monster/monster_14.png
+
+---
+
+id: 15
+name: Cinder Weaver
+description: Ember-spun arachnid that traps foes in glowing filament.
+base_hp: 480
+base_attack: 152
+base_def: 115
+element_id: 1
+definite_drops: 203, 207
+image_url: /monster/monster_15.png
+
+---
+
+id: 16
+name: Rime Stalker
+description: Silent snow-hunter blending seamlessly into pale frost drifts.
+base_hp: 540
+base_attack: 146
+base_def: 126
+element_id: 3
+definite_drops: 204, 208
+image_url: /monster/monster_16.png
+
+---
+
+id: 17
+name: Bastion Golem
+description: Riveted stone colossus anchored against heavy siege impacts.
+base_hp: 700
+base_attack: 135
+base_def: 155
+element_id: none
+definite_drops: 205, 209
+image_url: /monster/monster_17.png
+
+---
+
+id: 18
+name: Abyssal Charger
+description: Armored terror tearing through subterranean corridors at full tilt.
+base_hp: 650
+base_attack: 165
+base_def: 165
+element_id: 2
+definite_drops: 202, 210
+image_url: /monster/monster_18.png
+
+---
+
+# ==========================================
+# BOSSES (Combat Power: 450 - 650)
+# ==========================================
+
+id: 19
+name: Dreadmaw Sovereign
+description: Ancient chamber tyrant commanding molten wards and crushing slams.
+base_hp: 1000
+base_attack: 195
+base_def: 165
+element_id: 1
+definite_drops: 301, 302
+image_url: /monster/monster_19.png
+
+---
+
+id: 20
+name: Mire Leviathan
+description: Colossal swamp wyrm whose armored coils shake the entire bog.
+base_hp: 1200
+base_attack: 185
+base_def: 175
+element_id: 2
+definite_drops: 301, 303
+image_url: /monster/monster_20.png
+
+---
+
+id: 21
+name: Frostbound Archon
+description: Regal winter sovereign wreathed in howling blizzards and crystalline plates.
+base_hp: 1100
+base_attack: 210
+base_def: 180
+element_id: 3
+definite_drops: 301, 304
+image_url: /monster/monster_21.png
+
+---
+
+id: 22
+name: Aegis Colossus
+description: Grand vault titan forged from layered steel and runic core plates.
+base_hp: 1400
+base_attack: 180
+base_def: 190
+element_id: none
+definite_drops: 301, 305
+image_url: /monster/monster_22.png
+
+---
+
+id: 23
+name: Pyre Dragonkin
+description: Wingeddrake monarch breathing searing flame over ruined citadels.
+base_hp: 1200
+base_attack: 235
+base_def: 195
+element_id: 1
+definite_drops: 302, 306
+image_url: /monster/monster_23.png
+
+---
+
+id: 24
+name: Bog Mother
+description: Primordial marsh matriarch that spawns toxic spores and heavy roots.
+base_hp: 1300
+base_attack: 225
+base_def: 215
+element_id: 2
+definite_drops: 303, 307
+image_url: /monster/monster_24.png
+
+---
+
+id: 25
+name: Permafrost Behemoth
+description: Massive glacial brute with thick ice-encrusted shoulders.
+base_hp: 1500
+base_attack: 230
+base_def: 220
+element_id: 3
+definite_drops: 304, 308
+image_url: /monster/monster_25.png
+
+---
+
+id: 26
+name: Citadel Dreadnought
+description: Siege-grade war machine engineered to shatter reinforced gates.
+base_hp: 1600
+base_attack: 240
+base_def: 230
+element_id: none
+definite_drops: 305, 309
+image_url: /monster/monster_26.png
+
+---
+
+id: 27
+name: Cataclysm Warden
+description: Supreme guardian of the deepest sanctum with overwhelming combat power.
+base_hp: 1800
+base_attack: 245
+base_def: 215
+element_id: 1
+definite_drops: 301, 302, 310
+image_url: /monster/monster_27.png
