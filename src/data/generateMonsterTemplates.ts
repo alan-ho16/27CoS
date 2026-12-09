@@ -1,18 +1,26 @@
-//To execute this script run 'npx tsx generateMonsterTemplates'
+// To execute this script run 'npx tsx generateMonsterTemplates.ts'
 import { readFileSync, writeFileSync } from 'node:fs';
+
+export type MonsterClass = 'Minion' | 'Elite' | 'Boss';
 
 export interface MonsterTemplate {
   monster_id: number;
+  monster_class: MonsterClass;
   name: string;
   description: string;
   base_hp: number;
+  base_attack: number;
   base_def: number;
-  base_int: number;
-  base_speed: number;
   element_id: number | null;
-  definite_drop_item_id: number;
+  max_heal_chances: number;
   image_url: string;
 }
+
+const DEFAULT_HEAL_CHANCES: Record<MonsterClass, number> = {
+  Minion: 1,
+  Elite: 2,
+  Boss: 3,
+};
 
 function parseRequiredInt(
   raw: string | undefined,
@@ -30,22 +38,7 @@ function parseRequiredInt(
   }
   return Math.trunc(value);
 }
-function parseDropItemIDInt(
-  raw: string | undefined,
-  field: string,
-  monsterName: string,
-): number {
-  if (!raw || raw.trim() === '') {
-    throw new Error(`Missing "${field}" for monster "${monsterName}".`);
-  }
-  const value = Number(raw.trim());
-  if (!Number.isFinite(value)) {
-    throw new Error(
-      `Invalid number for "${field}" on monster "${monsterName}": "${raw}".`,
-    );
-  }
-  return Math.trunc(value);
-}
+
 function parseNullableInt(
   raw: string | undefined,
   field: string,
@@ -65,14 +58,32 @@ function parseNullableInt(
   return Math.trunc(value);
 }
 
-/**
- * Supports either:
- * 1) JSON array in `definite_drops`, e.g.:
- *    definite_drops: [{"item_id": 101, "chance": 1.0, "min": 1, "max": 2}]
- * 2) Comma-separated item IDs, e.g.:
- *    definite_drops: 101, 102
- * 3) Empty / "none" / "null" -> []
- */
+function calculateCombatPower(
+  baseHp: number,
+  baseAttack: number,
+  baseDef: number,
+): number {
+  return Math.floor(baseHp / 10) + baseAttack + baseDef;
+}
+
+function classifyByCombatPower(
+  combatPower: number,
+  monsterName: string,
+): MonsterClass {
+  if (combatPower >= 60 && combatPower <= 100) {
+    return 'Minion';
+  }
+  if (combatPower >= 250 && combatPower <= 400) {
+    return 'Elite';
+  }
+  if (combatPower >= 450 && combatPower <= 650) {
+    return 'Boss';
+  }
+
+  throw new Error(
+    `Combat power ${combatPower} for monster "${monsterName}" does not match any class range (Minion: 60-100, Elite: 250-400, Boss: 450-650).`,
+  );
+}
 
 function createMonsterTemplates(filePath = 'monsters.txt'): MonsterTemplate[] {
   const content = readFileSync(filePath, 'utf8');
@@ -108,27 +119,21 @@ function createMonsterTemplates(filePath = 'monsters.txt'): MonsterTemplate[] {
       'base_hp',
       name,
     );
+    const base_attack = parseRequiredInt(
+      fields.base_attack ?? fields.attack ?? fields.atk,
+      'base_attack',
+      name,
+    );
     const base_def = parseRequiredInt(
       fields.base_def ?? fields.def,
       'base_def',
       name,
     );
-    const base_int = parseRequiredInt(
-      fields.base_int ?? fields.int,
-      'base_int',
-      name,
-    );
-    const base_speed = parseRequiredInt(
-      fields.base_speed ?? fields.speed,
-      'base_speed',
-      name,
-    );
     const element_id = parseNullableInt(fields.element_id, 'element_id', name);
-    const definite_drop_item_id = parseDropItemIDInt(
-      fields.definite_drop_item_id,
-      'drop_item_id',
-      name,
-    );
+
+    const combatPower = calculateCombatPower(base_hp, base_attack, base_def);
+    const monster_class = classifyByCombatPower(combatPower, name);
+    const max_heal_chances = DEFAULT_HEAL_CHANCES[monster_class];
 
     const rawImage = fields.image_url || `/monster/monster_${monster_id}.png`;
     const image_url =
@@ -140,14 +145,14 @@ function createMonsterTemplates(filePath = 'monsters.txt'): MonsterTemplate[] {
 
     return {
       monster_id,
+      monster_class,
       name,
       description,
       base_hp,
+      base_attack,
       base_def,
-      base_int,
-      base_speed,
       element_id,
-      definite_drop_item_id,
+      max_heal_chances,
       image_url,
     };
   });
