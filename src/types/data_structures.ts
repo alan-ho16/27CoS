@@ -20,7 +20,7 @@ export interface EquipmentItem extends ItemTemplate {
 
 export interface MonsterTemplate {
   monster_id: number;
-  element_id: ElementId;
+  element_id: ElementId | null;
   name: string;
   description: string;
   monster_class: string;
