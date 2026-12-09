@@ -10,7 +10,7 @@ import {
   persistBattleDefeat,
   persistBattleFlee,
   persistBattleVictory,
-} from '../game/combat'; // adjust path if your combat file is elsewhere
+} from '../services/combat'; // adjust path if your combat file is elsewhere
 import type {
   EquipmentItem,
   MonsterTemplate,

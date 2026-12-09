@@ -59,14 +59,13 @@ export function EquipmentScreen({
   const unequippedItems = items.filter((item) => !item.is_equipped);
   const equippedCount = equippedItems.length;
 
-  const isConsumable = (item: EquipmentItem) =>
-    item.item_type === 'consumable';
+  const isConsumable = (item: EquipmentItem) => item.item_type === 'consumable';
 
   const formatEquipmentLabel = (item: EquipmentItem): string => {
     const mods = item.stat_modifiers ?? {};
     const hp = mods.hp ?? 0;
     const atk = mods.attack ?? 0;
-    const def = mods.def ?? mods.defense ?? 0;
+    const def = mods.defense ?? mods.defense ?? 0;
     const heal = mods.heal ?? 0;
     const elemVal = mods.element_value ?? 0;
 
