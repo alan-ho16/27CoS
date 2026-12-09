@@ -100,7 +100,7 @@
     "name": "Greater Elixir",
     "description": "Restores a strong amount of health when used.",
     "item_type": "consumable",
-    "rarity": 3,
+    "rarity": 1,
     "element_id": null,
     "stat_modifiers": {
       "hp": 0,

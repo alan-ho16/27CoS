@@ -1,32 +1,34 @@
 import { doc, writeBatch } from 'firebase/firestore';
 import rawItemTemplates from '../data/item_templates.json';
 import { db } from '../firebase';
-import type { ItemTemplate, MonsterTemplate } from '../types/equipment';
+import type { ItemTemplate, MonsterTemplate } from '../types/data_structures';
 
 const ITEM_TEMPLATES = rawItemTemplates as ItemTemplate[];
 
 const STARTER_MONSTERS: MonsterTemplate[] = [
   {
     monster_id: 1,
+    element_id: 1,
     name: 'Hubbob, Common Goblin',
     description: 'A slightly above-average height goblin.',
+    monster_class: 'Minion',
     base_hp: 35,
-    base_def: 3,
-    base_int: 2,
-    base_speed: 5,
-    element_id: 1,
+    base_attack: 6,
+    base_defense: 3,
+    max_heal_chances: 1,
     definite_drops: [1],
     image_url: '/monster/hubbob_goblin.png',
   },
   {
     monster_id: 2,
+    element_id: 1,
     name: 'Cinder Warden',
     description: 'An armored sentinel burning with ember energy.',
+    monster_class: 'Elite',
     base_hp: 80,
-    base_def: 8,
-    base_int: 6,
-    base_speed: 6,
-    element_id: 1,
+    base_attack: 14,
+    base_defense: 8,
+    max_heal_chances: 2,
     definite_drops: [4],
     image_url: '/monster/cinder_warden.png',
   },

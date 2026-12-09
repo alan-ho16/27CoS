@@ -1,4 +1,19 @@
 erDiagram
+    USER ||--|| PLAYER_STATE : "has"
+    USER ||--|| GAME_STATE : "tracks"
+    USER ||--o{ INVENTORY : "owns"
+
+    ITEM_TEMPLATE ||--o{ INVENTORY : "instantiated_in"
+    ELEMENT ||--o{ ITEM_TEMPLATE : "imbues"
+    ELEMENT ||--o{ MONSTER_TEMPLATE : "affines"
+
+    MONSTER_TEMPLATE |o--o{ GAME_STATE : "spawns_in"
+    MONSTER_TEMPLATE ||--o{ MONSTER_DROP : "drops"
+    ITEM_TEMPLATE ||--o{ MONSTER_DROP : "dropped_as"
+
+    ELEMENT ||--o{ ELEMENT_MULTIPLIER_MATRIX : "attacks_as"
+    ELEMENT ||--o{ ELEMENT_MULTIPLIER_MATRIX : "defends_as"
+
     USER {
         int user_id PK
         string username
@@ -6,7 +21,7 @@ erDiagram
     }
 
     PLAYER_STATE {
-        int user_id PK_FK
+        int user_id PK, FK
         int max_hp
         int base_attack
         int base_defense
@@ -15,8 +30,8 @@ erDiagram
     }
 
     GAME_STATE {
-        int user_id PK
-        int monster_id FK
+        int user_id PK, FK
+        int monster_id FK "nullable"
         boolean is_room_cleared
         int current_room
     }
@@ -52,8 +67,8 @@ erDiagram
     }
 
     MONSTER_DROP {
-        int monster_id PK_FK
-        int item_id PK_FK
+        int monster_id PK, FK
+        int item_id PK, FK
     }
 
     ELEMENT {
@@ -62,20 +77,12 @@ erDiagram
     }
 
     ELEMENT_MULTIPLIER_MATRIX {
-        int attacker_element_id PK_FK
-        int defender_element_id PK_FK
+        int attacker_element_id PK, FK
+        int defender_element_id PK, FK
         float multiplier
     }
 
-    USER ||--o{ GAME_SESSION : "creates"
-    GAME_SESSION ||--|| PLAYER_STATE : "has (1-to-1)"
-    GAME_SESSION ||--o{ DUNGEON_ENCOUNTER : "contains"
-    GAME_SESSION ||--o| COMBAT_STATE : "tracks current"
-    PLAYER_STATE ||--o{ INVENTORY : "holds"
-    INVENTORY }o--|| ITEM_TEMPLATE : "references"
-    ITEM_TEMPLATE }o--o| ELEMENT : "has affinity"
-    DUNGEON_ENCOUNTER }o--|| MONSTER_TEMPLATE : "spawns from"
-    DUNGEON_ENCOUNTER ||--o| COMBAT_STATE : "monitored in"
-    MONSTER_TEMPLATE }o--|| ELEMENT : "has affinity"
-    ELEMENT ||--o{ ELEMENT_MULTIPLIER_MATRIX : "acts as attacker"
-    ELEMENT ||--o{ ELEMENT_MULTIPLIER_MATRIX : "acts as defender"
+
+
+
+
