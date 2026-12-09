@@ -9,7 +9,11 @@ import {
 } from 'firebase/firestore';
 import rawItemTemplates from '../data/item_templates.json';
 import { db, isFirebaseConfigured } from '../firebase';
-import type { EquipmentItem, ItemTemplate } from '../types/equipment';
+import type { EquipmentItem } from '../types/equipment';
+import type {
+  ItemTemplate,
+  StatModifiers,
+} from '../data/generateItemTemplates';
 
 const ITEM_TEMPLATES = rawItemTemplates as ItemTemplate[];
 

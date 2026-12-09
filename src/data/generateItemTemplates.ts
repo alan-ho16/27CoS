@@ -11,7 +11,7 @@ export interface StatModifiers {
 export type ItemType = 'equipment' | 'consumable';
 export type RarityTier = 1 | 2 | 3 | 4;
 
-export interface GeneratedItemTemplate {
+export interface ItemTemplate {
   item_id: number;
   name: string;
   description: string;
@@ -74,7 +74,7 @@ function parseItemType(raw: string | undefined, itemName: string): ItemType {
   );
 }
 
-function createItemTemplates(filePath = 'items.txt'): GeneratedItemTemplate[] {
+function createItemTemplates(filePath = 'items.txt'): ItemTemplate[] {
   const content = readFileSync(filePath, 'utf8');
   const blocks = content
     .split(/\n\s*---\s*\n/g)

@@ -1,0 +1,47 @@
+id: 1
+name: Emberlynx
+description: A swift feline wreathed in cinders that pounces from high ledges.
+base_hp: 85
+base_def: 22
+base_int: 48
+base_speed: 76
+element_id: 1
+definite_drop_item_id: 1001
+image_url: /monster/monster_1.png
+
+---
+
+id: 2
+name: Mirehound
+description: A bog-dwelling stalker coated in thick peat that shrugs off physical blows.
+base_hp: 130
+base_def: 54
+base_int: 18
+base_speed: 34
+element_id: 2
+definite_drop_item_id: 1002
+
+---
+
+id: 3
+name: Glintwisp
+description: An erratic lantern spirit that drifts through ruins and fires focused arcs.
+base_hp: 65
+base_def: 16
+base_int: 72
+base_speed: 64
+element_id: 3
+definite_drop_item_id: 1003
+image_url: /monster/glintwisp.png
+
+---
+
+id: 4
+name: Ironjaw Construct
+description: Clockwork guardian built to patrol vaults with heavy armor and steady pace.
+base_hp: 165
+base_def: 68
+base_int: 12
+base_speed: 20
+element_id: none
+definite_drop_item_id: 1004
