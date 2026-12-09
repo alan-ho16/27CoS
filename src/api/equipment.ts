@@ -22,7 +22,7 @@ export function createMockInventory(playerId: number): EquipmentItem[] {
       player_id: playerId,
       name: 'Sunfire Blade',
       description: 'A warm longsword etched with solar runes.',
-      item_type: 'weapon',
+      item_type: 'equipment',
       rarity: 3,
       element_id: 1,
       stat_modifiers: {
@@ -38,7 +38,7 @@ export function createMockInventory(playerId: number): EquipmentItem[] {
       player_id: playerId,
       name: 'Aegis Wardplate',
       description: 'Reinforced chestplate that absorbs heavy blows.',
-      item_type: 'armor',
+      item_type: 'equipment',
       rarity: 3,
       element_id: 4,
       stat_modifiers: {
@@ -55,7 +55,7 @@ export function createMockInventory(playerId: number): EquipmentItem[] {
       player_id: playerId,
       name: 'Crimson Draught',
       description: 'Restores HP immediately when consumed.',
-      item_type: 'potion',
+      item_type: 'consumable',
       rarity: 1,
       element_id: null,
       stat_modifiers: {
@@ -86,7 +86,7 @@ export function createMockInventory(playerId: number): EquipmentItem[] {
       player_id: playerId,
       name: 'Whispering Ring',
       description: 'Light band that sharpens strikes and vitality.',
-      item_type: 'accessory',
+      item_type: 'equipment',
       rarity: 2,
       element_id: null,
       stat_modifiers: {
@@ -102,7 +102,7 @@ export function createMockInventory(playerId: number): EquipmentItem[] {
       player_id: playerId,
       name: 'Vitality Vial',
       description: 'A small flask of restorative essence.',
-      item_type: 'potion',
+      item_type: 'consumable',
       rarity: 1,
       element_id: null,
       stat_modifiers: {
