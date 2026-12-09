@@ -4,10 +4,10 @@
     "name": "Definitely Not Rusty Shortsword",
     "description": "A light blade with modest striking power. Unless???",
     "item_type": "equipment",
-    "rarity": 1,
+    "rarity": 2,
     "element_id": null,
     "stat_modifiers": {
-      "hp": 10,
+      "hp": 140,
       "attack": -1,
       "def": 0,
       "element_value": 0,
