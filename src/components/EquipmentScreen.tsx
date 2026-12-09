@@ -5,7 +5,7 @@ import {
   fetchPlayerInventory,
   setInventoryEquipped,
 } from '../api/equipment';
-import type { EquipmentItem } from '../types/equipment';
+import type { EquipmentItem } from '../types/inventory_changes';
 import styles from './EquipmentScreen.module.css';
 
 interface EquipmentScreenProps {
@@ -59,8 +59,7 @@ export function EquipmentScreen({
   const unequippedItems = items.filter((item) => !item.is_equipped);
   const equippedCount = equippedItems.length;
 
-  const isConsumable = (item: EquipmentItem) =>
-    item.item_type === 'consumable';
+  const isConsumable = (item: EquipmentItem) => item.item_type === 'consumable';
 
   const formatEquipmentLabel = (item: EquipmentItem): string => {
     const mods = item.stat_modifiers ?? {};

@@ -1,7 +1,7 @@
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
 import { db, functions } from '../firebase';
-import type { EquipmentItem } from '../types/equipment';
+import type { EquipmentItem } from '../types/inventory_changes';
 
 interface SetInventoryEquippedInput {
   playerId: number;
