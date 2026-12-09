@@ -5,8 +5,8 @@ import {
   logoutPlayer,
   type PlayerProfile,
   registerPlayer,
-  saveClearedRoom,
   subscribeToPlayerAuth,
+  updateRoomCleared,
 } from './api/player';
 import { EquipmentScreen } from './components/EquipmentScreen';
 import { TowerMap } from './components/TowerMap';
@@ -21,6 +21,13 @@ type Screen =
   | 'battle'
   | 'equipment'
   | 'tutorial';
+
+function getClearedRoomIds(profile: PlayerProfile | null): number[] {
+  if (!profile) return [];
+  return profile.game_states
+    .filter((room) => room.is_room_cleared)
+    .map((room) => room.current_room);
+}
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('menu');
@@ -39,11 +46,7 @@ export default function App() {
   useEffect(() => {
     return subscribeToPlayerAuth((profile) => {
       setPlayer(profile);
-      // Where clearedRoomIds is initialized from profile
-      const clearedIds =
-      profile?.game_states.filter((room) => room.is_room_cleared)
-      .map((room) => room.current_room) ?? [];
-      setClearedRoomIds(clearedIds);
+      setClearedRoomIds(getClearedRoomIds(profile));
     });
   }, []);
 
@@ -65,7 +68,7 @@ export default function App() {
           : await loginPlayer(trimmedUsername, password);
 
       setPlayer(profile);
-      setClearedRoomIds(profile.game_state.cleared_room_ids ?? []);
+      setClearedRoomIds(getClearedRoomIds(profile));
       setUsername('');
       setPassword('');
       setCurrentScreen('menu');
@@ -92,7 +95,19 @@ export default function App() {
       prev.includes(roomId) ? prev : [...prev, roomId],
     );
     if (player) {
-      void saveClearedRoom(player.uid, roomId);
+      setPlayer((prev) =>
+        prev
+          ? {
+              ...prev,
+              game_states: prev.game_states.map((row) =>
+                row.current_room === roomId
+                  ? { ...row, is_room_cleared: true }
+                  : row,
+              ),
+            }
+          : null,
+      );
+      void updateRoomCleared(player.uid, roomId, true);
     }
   };
 
