@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import './Lootbox.css';
+import './Lootbox.module.css';
 
 type Screen = 'closed' | 'shaking' | 'opening' | 'reveal' | 'disappear';
 
