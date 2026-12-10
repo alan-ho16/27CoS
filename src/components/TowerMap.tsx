@@ -20,6 +20,7 @@ import type {
 } from '../types/data_structures';
 import { Lootbox, type Prize } from './Lootbox';
 import styles from './TowerMap.module.css';
+
 const towerImage = '/levels_of_inferno.png';
 
 interface TowerMapProps {
@@ -187,7 +188,7 @@ export function TowerMap({
               <img
                 src={battle.monster.image_url}
                 alt={battle.monster.name}
-                style={{ width: 140, height: 140, objectFit: 'contain' }}
+                className={styles.monsterImage}
               />
             )}
             <h3>{battle.monster.name}</h3>

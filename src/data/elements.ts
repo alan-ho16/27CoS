@@ -18,7 +18,10 @@ export const ELEMENTS: Record<ElementId, ElementDef> = {
 };
 
 // [attacker_element_id][defender_element_id] -> damage multiplier
-export const ELEMENT_MULTIPLIER_MATRIX: Record<ElementId, Record<ElementId, number>> = {
+export const ELEMENT_MULTIPLIER_MATRIX: Record<
+  ElementId,
+  Record<ElementId, number>
+> = {
   1: { 1: 0, 2: 0.5, 3: 0.75, 4: 2, 5: 1.33, 6: 1.5, 7: 1, 8: 0.67, 9: 2 },
   2: { 1: 2, 2: 0, 3: 0.5, 4: 0.75, 5: 1.5, 6: 1.33, 7: 0.5, 8: 1, 9: 2 },
   3: { 1: 1.33, 2: 2, 3: 0, 4: 0.67, 5: 0.5, 6: 1, 7: 1.5, 8: 0.75, 9: 2 },

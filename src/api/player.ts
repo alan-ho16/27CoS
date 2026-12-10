@@ -38,7 +38,7 @@ export interface PlayerProfile {
   game_states: GameStateRow[];
 }
 
-/* ---------- Defaults (adjust to your starting stats) ---------- */
+/* ---------- Defaults -- adjust accordingly to whatever initial player stats are ---------- */
 
 const DEFAULT_PLAYER_STATE: PlayerState = {
   max_hp: 100,

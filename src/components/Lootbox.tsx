@@ -1,5 +1,5 @@
+import styles from './Lootbox.module.css';
 import { useEffect, useState } from 'react';
-import './Lootbox.module.css';
 
 type Screen = 'closed' | 'shaking' | 'opening' | 'reveal' | 'disappear';
 
@@ -65,19 +65,19 @@ export function Lootbox({ prizes, onClaim }: LootboxProps) {
   const isLastPrize = currentIndex >= activePrizes.length - 1;
 
   return (
-    <div className="lootbox" data-state={screen}>
-      <div className="box">
-        <div className="lid" />
-        <div className="body">?</div>
+    <div className={styles.lootbox} data-state={screen}>
+      <div className={styles.box}>
+        <div className={styles.lid} />
+        <div className={styles.body}>?</div>
       </div>
 
-      <div className="prize">
-        <div className="prize-counter">
+      <div className={styles.prize}>
+        <div className={styles['prize-counter']}>
           Reward {currentIndex + 1} of {activePrizes.length}
         </div>
-        <div className="prize-rarity">{currentPrize.rarity}</div>
-        <div className="prize-icon">{currentPrize.icon}</div>
-        <div className="prize-name">{currentPrize.name}</div>
+        <div>{currentPrize.rarity}</div>
+        <div>{currentPrize.icon}</div>
+        <div>{currentPrize.name}</div>
       </div>
 
       {screen === 'closed' && (

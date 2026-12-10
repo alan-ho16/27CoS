@@ -69,6 +69,7 @@ export function EquipmentScreen({
     const heal = mods.heal ?? 0;
     const elemVal = mods.element_value ?? 0;
 
+    // Formatting how item stats look
     const stats = [
       hp !== 0 && `${hp > 0 ? `+${hp}` : hp} MaxHP`,
       atk !== 0 && `${atk > 0 ? `+${atk}` : atk}A`,

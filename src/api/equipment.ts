@@ -71,7 +71,13 @@ export async function setInventoryEquipped(
     return;
   }
 
-  const itemRef = doc(db, 'players', String(playerId), 'inventory', inventoryId);
+  const itemRef = doc(
+    db,
+    'players',
+    String(playerId),
+    'inventory',
+    inventoryId,
+  );
   await updateDoc(itemRef, { is_equipped: isEquipped });
 }
 
@@ -83,7 +89,13 @@ export async function consumeInventoryItem(
     return;
   }
 
-  const itemRef = doc(db, 'players', String(playerId), 'inventory', inventoryId);
+  const itemRef = doc(
+    db,
+    'players',
+    String(playerId),
+    'inventory',
+    inventoryId,
+  );
   await runTransaction(db, async (tx) => {
     const snap = await tx.get(itemRef);
     if (!snap.exists()) return;
@@ -110,7 +122,13 @@ export async function grantInventoryItem(
   if (!template) return;
 
   const inventoryId = `inv-${itemId}`;
-  const itemRef = doc(db, 'players', String(playerId), 'inventory', inventoryId);
+  const itemRef = doc(
+    db,
+    'players',
+    String(playerId),
+    'inventory',
+    inventoryId,
+  );
 
   await runTransaction(db, async (tx) => {
     const snap = await tx.get(itemRef);

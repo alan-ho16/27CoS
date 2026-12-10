@@ -22,6 +22,10 @@ export interface GeneratedItemTemplate {
   image_url: string;
 }
 
+// Each item will have its own associated item power
+// which is used for internal calculations and balancing.
+// 10 HP = 1 IP, 1 ATK, 1 DEF, 1 ELEMENT_VALUE.
+// 5 Heal = 1 IP
 function computeItemPower(mods: StatModifiers): number {
   return (
     mods.hp / 10 + mods.attack + mods.def + mods.element_value + mods.heal / 5
