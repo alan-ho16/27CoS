@@ -48,7 +48,7 @@ export function EquipmentScreen({
       }
     };
 
-    void loadInventory();
+    loadInventory();
 
     return () => {
       active = false;
@@ -65,7 +65,7 @@ export function EquipmentScreen({
     const mods = item.stat_modifiers ?? {};
     const hp = mods.hp ?? 0;
     const atk = mods.attack ?? 0;
-    const def = mods.defense ?? mods.defense ?? 0;
+    const def = mods.defense ?? 0;
     const heal = mods.heal ?? 0;
     const elemVal = mods.element_value ?? 0;
 
@@ -173,14 +173,14 @@ export function EquipmentScreen({
   ) => (
     <li key={item.inventory_id} className={styles.equipmentRow}>
       <div className={styles.itemDetails}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+        <div className={styles.itemRowContent}>
           {item.image_url && (
             <img
               src={item.image_url}
               alt={item.name}
               width={36}
               height={36}
-              style={{ objectFit: 'contain', borderRadius: '4px' }}
+              className={styles.itemThumbnail}
             />
           )}
           <div>
@@ -272,13 +272,9 @@ export function EquipmentScreen({
             className={styles.inventoryColumn}
           >
             <h3>Inventory ({unequippedItems.length} unequipped)</h3>
-            {items.length === 0 ? (
-              <p className={styles.emptyText}>No items in inventory.</p>
-            ) : (
-              <ul className={styles.equipmentList}>
-                {items.map((item) => renderItemRow(item, true))}
-              </ul>
-            )}
+            <ul className={styles.equipmentList}>
+              + {items.map((item) => renderItemRow(item, true))}+{' '}
+            </ul>
           </section>
         </div>
       )}

@@ -120,6 +120,17 @@
   color: #f8fafc;
 }
 
+.itemRowContent {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.itemThumbnail {
+  object-fit: contain;
+  border-radius: 4px;
+}
+
 .equippedBadge {
   color: #fbbf24;
   margin-right: 0.25rem;
