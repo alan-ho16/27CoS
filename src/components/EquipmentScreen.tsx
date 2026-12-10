@@ -274,7 +274,7 @@ export function EquipmentScreen({
           >
             <h3>Inventory ({unequippedItems.length} unequipped)</h3>
             <ul className={styles.equipmentList}>
-              + {items.map((item) => renderItemRow(item, true))}+{' '}
+              {items.map((item) => renderItemRow(item, true))}
             </ul>
           </section>
         </div>
