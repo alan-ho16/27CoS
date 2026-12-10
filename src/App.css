@@ -1,9 +1,24 @@
-body {
-  margin: 0;
+:root {
+  --bg: #0b090a;
+  --surface: #161315;
+  --surface-hover: #221d20;
+  --border: rgba(255, 255, 255, 0.18);
+  --text: #f8f9fa;
+  --text-muted: #b8b2b5;
+  --accent: #dc2626;
+  --accent-hover: #ef4444;
+  --accent-gold: #eab308;
 }
 
+body {
+  margin: 0;
+  background-color: var(--bg);
+}
+
+/* Root of every screen: sets a readable default text color for all children */
 .app-container {
-  background-color: #0b090a;
+  background-color: var(--bg);
+  color: var(--text);
   width: 100%;
   min-height: 100vh;
   box-sizing: border-box;
@@ -14,22 +29,79 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+}
 
-  .app-container h1 {
-    color: #f8f9fa;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-  }
+.app-container h1,
+.app-container h2,
+.app-container h3 {
+  color: var(--text);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin: 0;
+}
+
+.app-container p {
+  color: var(--text);
+  margin: 0;
 }
 
 .app-container.menu-view {
   justify-content: flex-end;
   align-items: flex-end;
+  padding-right: 0.75rem;
   background-image: url('/levels_of_inferno.png');
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;
 }
+
+/* ---------- Buttons and inputs (browsers default these to black text) ---------- */
+
+.app-container button {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.app-container button:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  border-color: var(--accent-hover);
+}
+
+.app-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.app-container input {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.app-container input::placeholder {
+  color: var(--text-muted);
+}
+
+.app-container input:focus {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 1px;
+}
+
+[role='alert'] {
+  color: #fca5a5;
+}
+
+/* ---------- Menu / auth screens ---------- */
 
 .screen-stack {
   display: flex;
@@ -48,103 +120,7 @@ body {
   box-sizing: border-box;
 }
 
-.tower-screen {
-  width: 100%;
-  max-width: 900px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  color: #f8f9fa;
-}
-
-.map-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 650px;
-  margin: 0 auto;
-}
-
-.tower-image {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.tower-overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.chamber-zone {
-  fill: rgba(255, 255, 255, 0.05);
-  stroke: rgba(255, 255, 255, 0.25);
-  stroke-width: 2;
-  cursor: pointer;
-  transition:
-    fill 0.2s ease,
-    stroke 0.2s ease;
-}
-
-.chamber-zone:hover {
-  fill: rgba(220, 38, 38, 0.35);
-  stroke: #ef4444;
-  stroke-width: 4;
-}
-
-.chamber-zone.selected {
-  fill: rgba(234, 179, 8, 0.4);
-  stroke: #eab308;
-  stroke-width: 4;
-}
-
-.room-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.72);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 1.5rem;
-  z-index: 50;
-}
-
-.room-modal {
-  background: #161315;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  padding: 1.5rem;
-  width: 100%;
-  max-width: 720px;
-  color: #f8f9fa;
-}
-
-.room-modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.room-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.room-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 6px;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-}
 .welcome-message {
-  color: #f8f9fa;
+  color: var(--text);
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }

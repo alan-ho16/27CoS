@@ -136,7 +136,7 @@ export default function App() {
       {/* MAIN MENU */}
       {currentScreen === 'menu' && (
         <div className="screen-stack">
-          <h1>27 Chambers of Sin</h1>
+          <h1>27 Chambers of Sin Demo </h1>
 
           {player && (
             <p className="welcome-message">
