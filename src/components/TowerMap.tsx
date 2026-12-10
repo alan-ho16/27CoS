@@ -6,18 +6,20 @@ import {
   executeAttackTurn,
   executeConsumableTurn,
   executeFleeTurn,
+  MAX_EQUIPPED_SLOTS,
   persistBattleConsumableUse,
   persistBattleDefeat,
   persistBattleFlee,
   persistBattleVictory,
-} from '../services/combat'; // adjust path if your combat file is elsewhere
+} from '../services/combat';
+import { mergeGrantedItems, openLootbox, rarityLabel } from '../services/loot';
 import type {
   EquipmentItem,
   MonsterTemplate,
   PlayerState,
 } from '../types/data_structures';
 import { Lootbox, type Prize } from './Lootbox';
-
+import styles from './TowerMap.module.css';
 const towerImage = '/levels_of_inferno.png';
 
 interface TowerMapProps {
@@ -46,25 +48,18 @@ export function TowerMap({
   const [lootPrizes, setLootPrizes] = useState<Prize[] | null>(null);
   const [isBusy, setIsBusy] = useState(false);
 
+  // Derived from playerState + equipped items in inventory
   const stats = computePlayerCombatStats(playerState, inventory);
   const consumables = inventory.filter(
     (item) => item.item_type === 'consumable' && item.quantity > 0,
   );
 
-  // Pick a random monster (or scale by wins) and start room #1
   const startNextFight = () => {
     if (monsters.length === 0) return;
-    const randomMonster = monsters[Math.floor(Math.random() * monsters.length)];
-
-    const freshBattle = createBattleState(
-      1, // Single endless room
-      randomMonster,
-      playerState,
-      inventory,
-    );
+    const monster = monsters[Math.floor(Math.random() * monsters.length)];
 
     setLootPrizes(null);
-    setBattle(freshBattle);
+    setBattle(createBattleState(1, monster, playerState, inventory));
   };
 
   const handleAttack = async () => {
@@ -76,45 +71,24 @@ export function TowerMap({
       setBattle(next);
 
       if (next.status === 'victory') {
-        const granted = await persistBattleVictory(uid, next);
+        await persistBattleVictory(uid, next);
+        onPlayerStateChange({
+          ...playerState,
+          current_hp: next.playerHp,
+          flee_penalty: 0,
+        });
         setWins((prev) => prev + 1);
-        onPlayerStateChange({ ...playerState, current_hp: next.playerHp });
 
-        if (granted.length > 0) {
-          // Merge newly granted items into local inventory state
-          const updatedInventory = [...inventory];
-          for (const drop of granted) {
-            const existingIdx = updatedInventory.findIndex(
-              (i) => i.item_id === drop.item_id,
-            );
-            if (existingIdx >= 0) {
-              updatedInventory[existingIdx] = drop;
-            } else {
-              updatedInventory.push(drop);
-            }
-          }
-          onInventoryChange(updatedInventory);
-
-          setLootPrizes(
-            granted.map((item) => ({
-              rarity:
-                item.rarity >= 4
-                  ? 'Legendary'
-                  : item.rarity === 3
-                    ? 'Epic'
-                    : item.rarity === 2
-                      ? 'Rare'
-                      : 'Common',
-              icon: item.item_type === 'consumable' ? '🧪' : '⚔️',
-              name: item.name,
-            })),
-          );
-        } else {
-          // Fallback lootbox prize if monster.definite_drops was empty
-          setLootPrizes([
-            { rarity: 'Common', icon: '🪙', name: 'Chamber Gold Pouch' },
-          ]);
-        }
+        // Lootbox: random rarity, 5 items of that rarity, saved to inventory
+        const items = await openLootbox(uid);
+        onInventoryChange(mergeGrantedItems(inventory, items, uid));
+        setLootPrizes(
+          items.map((item) => ({
+            rarity: rarityLabel(item.rarity),
+            icon: item.item_type === 'consumable' ? '🧪' : '⚔️',
+            name: item.name,
+          })),
+        );
       } else if (next.status === 'defeat') {
         const revivedHp = await persistBattleDefeat(uid, 1);
         onPlayerStateChange({ ...playerState, current_hp: revivedHp });
@@ -130,17 +104,17 @@ export function TowerMap({
 
     try {
       const next = executeConsumableTurn(battle, item, playerState, inventory);
-      await persistBattleConsumableUse(uid, item.item_id);
+      await persistBattleConsumableUse(uid, item.inventory_id);
 
-      const updatedInventory = inventory
-        .map((inv) =>
-          inv.item_id === item.item_id
-            ? { ...inv, quantity: inv.quantity - 1 }
-            : inv,
-        )
-        .filter((inv) => inv.quantity > 0);
-
-      onInventoryChange(updatedInventory);
+      onInventoryChange(
+        inventory
+          .map((inv) =>
+            inv.inventory_id === item.inventory_id
+              ? { ...inv, quantity: inv.quantity - 1 }
+              : inv,
+          )
+          .filter((inv) => inv.quantity > 0),
+      );
       setBattle(next);
 
       if (next.status === 'defeat') {
@@ -171,30 +145,29 @@ export function TowerMap({
   };
 
   return (
-    <div className="tower-screen">
-      <div className="tower-header">
+    <div className={styles.towerScreen}>
+      <div className={styles.towerHeader}>
         <button type="button" onClick={onBack}>
           Back to Menu
         </button>
         <h2>The Endless Chamber — Clears: {wins}</h2>
         <button type="button" onClick={onOpenEquipment}>
-          Equipment ({stats.equippedItems.length}/20)
+          Equipment ({stats.equippedItems.length}/{MAX_EQUIPPED_SLOTS})
         </button>
       </div>
 
-      {/* LOBBY VIEW (Before Entering or After Fleeing/Defeat) */}
       {!battle && (
         <>
-          <div className="map-wrapper">
+          <div className={styles.mapWrapper}>
             <img
               src={towerImage}
               alt="Levels of Inferno Tower"
-              className="tower-image"
+              className={styles.towerImage}
             />
           </div>
 
-          <div className="room-card">
-            <h3>Chamber I — Endless Gauntlet</h3>
+          <div className={styles.roomCard}>
+            <h3>The Endless Chamber</h3>
             <p>
               HP: {playerState.current_hp}/{stats.maxHp} | ATK:{' '}
               {stats.effectiveAttack} | DEF: {stats.effectiveDefense} | Element:{' '}
@@ -207,39 +180,39 @@ export function TowerMap({
         </>
       )}
 
-      {/* ACTIVE / FINISHED BATTLE VIEW */}
       {battle && (
-        <div className="battle-panel">
-          <div className="monster-box">
-            <img
-              src={battle.monster.image_url}
-              alt={battle.monster.name}
-              style={{ width: 140, height: 140, objectFit: 'contain' }}
-            />
+        <div className={styles.battlePanel}>
+          <div className={styles.monsterBox}>
+            {battle.monster.image_url && (
+              <img
+                src={battle.monster.image_url}
+                alt={battle.monster.name}
+                style={{ width: 140, height: 140, objectFit: 'contain' }}
+              />
+            )}
             <h3>{battle.monster.name}</h3>
             <p>
               Monster HP: {battle.monsterHp} / {battle.monsterMaxHp}
             </p>
           </div>
 
-          <div className="player-box">
+          <div className={styles.playerBox}>
             <p>
               Your HP: {battle.playerHp} / {stats.maxHp} | ATK:{' '}
               {stats.effectiveAttack} | DEF: {stats.effectiveDefense}
             </p>
-            <p className="battle-log">{battle.lastMessage}</p>
+            <p className={styles.battleLog}>{battle.lastMessage}</p>
           </div>
 
-          {/* ACTIVE COMBAT ACTIONS */}
           {battle.status === 'active' && (
-            <div className="battle-actions">
+            <div className={styles.battleActions}>
               <button type="button" onClick={handleAttack} disabled={isBusy}>
                 Fight
               </button>
 
               {consumables.map((pot) => (
                 <button
-                  key={pot.item_id}
+                  key={pot.inventory_id}
                   type="button"
                   disabled={isBusy}
                   onClick={() => handleUseConsumable(pot)}
@@ -254,12 +227,15 @@ export function TowerMap({
             </div>
           )}
 
-          {/* VICTORY -> LOOTBOX + INSTANT RE-ENTRY */}
           {battle.status === 'victory' && (
-            <div className="victory-panel">
+            <div className={styles.victoryPanel}>
               {lootPrizes && <Lootbox prizes={lootPrizes} />}
-              <div className="battle-actions">
-                <button type="button" onClick={startNextFight}>
+              <div className={styles.battleActions}>
+                <button
+                  type="button"
+                  onClick={startNextFight}
+                  disabled={isBusy}
+                >
                   Fight Again
                 </button>
                 <button type="button" onClick={onOpenEquipment}>
@@ -269,9 +245,8 @@ export function TowerMap({
             </div>
           )}
 
-          {/* DEFEAT OR FLED -> RE-ENTER OR GEAR UP */}
           {(battle.status === 'defeat' || battle.status === 'fled') && (
-            <div className="battle-actions">
+            <div className={styles.battleActions}>
               <button type="button" onClick={startNextFight}>
                 Re-enter Chamber
               </button>

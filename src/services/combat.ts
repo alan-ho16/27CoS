@@ -1,15 +1,6 @@
-import {
-  consumeInventoryItem,
-  grantInventoryItem,
-} from '../api/equipment';
-import {
-  updatePlayerState,
-  updateRoomCleared,
-} from '../api/player';
-import {
-  getElementMultiplier,
-  getElementName,
-} from '../data/elements';
+import { consumeInventoryItem } from '../api/equipment';
+import { updatePlayerState } from '../api/player';
+import { getElementMultiplier, getElementName } from '../data/elements';
 import type {
   ElementId,
   EquipmentItem,
@@ -148,12 +139,8 @@ export function calculateCombatDamage(params: {
   attackerElementId: ElementId | null;
   defenderElementId: ElementId | null;
 }): DamageBreakdown {
-  const {
-    rawAttack,
-    defenderDefense,
-    attackerElementId,
-    defenderElementId,
-  } = params;
+  const { rawAttack, defenderDefense, attackerElementId, defenderElementId } =
+    params;
 
   const multiplier = getElementMultiplier(attackerElementId, defenderElementId);
 
@@ -185,7 +172,8 @@ export function calculateCombatDamage(params: {
 
 function formatMultiplierTag(breakdown: DamageBreakdown): string {
   if (breakdown.isImmune) return ' (Immune! 0x)';
-  if (breakdown.isEffective) return ` (Super effective! ${breakdown.multiplier}x)`;
+  if (breakdown.isEffective)
+    return ` (Super effective! ${breakdown.multiplier}x)`;
   if (breakdown.isResisted) return ` (Resisted ${breakdown.multiplier}x)`;
   return '';
 }
@@ -367,31 +355,14 @@ export function executeFleeTurn(
   };
 }
 
-/**
- * Persists victory to Firestore:
- * 1. Saves surviving current_hp
- * 2. Sets is_room_cleared = true on players/{uid}/gameState/{roomNumber}
- * 3. Grants all monster.definite_drops into players/{uid}/inventory
- */
 export async function persistBattleVictory(
   uid: string,
   battle: BattleState,
-): Promise<EquipmentItem[]> {
+): Promise<void> {
   await updatePlayerState(uid, {
     current_hp: battle.playerHp,
+    flee_penalty: 0,
   });
-
-  await updateRoomCleared(uid, battle.roomNumber, true);
-
-  const grantedDrops: EquipmentItem[] = [];
-  for (const itemId of battle.monster.definite_drops) {
-    const item = await grantInventoryItem(uid, itemId, 1);
-    if (item) {
-      grantedDrops.push(item);
-    }
-  }
-
-  return grantedDrops;
 }
 
 /**
@@ -436,12 +407,9 @@ export async function persistBattleFlee(
   };
 }
 
-/**
- * Persists consumable usage in Firestore when used during combat.
- */
 export async function persistBattleConsumableUse(
   uid: string,
-  itemId: number,
+  inventoryId: string,
 ): Promise<void> {
-  await consumeInventoryItem(uid, itemId);
+  await consumeInventoryItem(uid, inventoryId);
 }

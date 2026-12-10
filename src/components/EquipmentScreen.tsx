@@ -16,7 +16,7 @@ interface EquipmentScreenProps {
 
 export function EquipmentScreen({
   playerId,
-  maxSlots = 40,
+  maxSlots = 20,
   onBack,
 }: EquipmentScreenProps) {
   const [items, setItems] = useState<EquipmentItem[]>([]);

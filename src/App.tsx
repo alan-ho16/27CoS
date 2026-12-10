@@ -1,54 +1,78 @@
 import './App.css';
 import { type FormEvent, useEffect, useState } from 'react';
+import { fetchPlayerInventory } from './api/equipment';
 import {
   loginPlayer,
   logoutPlayer,
   type PlayerProfile,
   registerPlayer,
   subscribeToPlayerAuth,
-  updateRoomCleared,
 } from './api/player';
 import { EquipmentScreen } from './components/EquipmentScreen';
 import { TowerMap } from './components/TowerMap';
 import { TutorialBattle } from './components/TutorialBattle';
-import type { Room, TowerLevel } from './data/chambers';
+import monsterTemplatesJson from './data/monster_templates.json';
+import { MAX_EQUIPPED_SLOTS } from './services/combat';
+import type {
+  EquipmentItem,
+  MonsterTemplate,
+  PlayerState,
+} from './types/data_structures';
+
+const MONSTER_TEMPLATES = monsterTemplatesJson as MonsterTemplate[];
 
 type Screen =
   | 'menu'
   | 'login'
   | 'register'
   | 'tower'
-  | 'battle'
   | 'equipment'
   | 'tutorial';
 
-function getClearedRoomIds(profile: PlayerProfile | null): number[] {
-  if (!profile) return [];
-  return profile.game_states
-    .filter((room) => room.is_room_cleared)
-    .map((room) => room.current_room);
-}
-
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('menu');
+  const [equipmentReturnScreen, setEquipmentReturnScreen] =
+    useState<Screen>('menu');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
   const [isAuthBusy, setIsAuthBusy] = useState(false);
 
   const [player, setPlayer] = useState<PlayerProfile | null>(null);
-  const [activeSelection, setActiveSelection] = useState<{
-    level: TowerLevel;
-    room: Room;
-  } | null>(null);
-  const [clearedRoomIds, setClearedRoomIds] = useState<number[]>([]);
+  // null = not loaded yet (the tower waits for it)
+  const [inventory, setInventory] = useState<EquipmentItem[] | null>(null);
 
   useEffect(() => {
     return subscribeToPlayerAuth((profile) => {
       setPlayer(profile);
-      setClearedRoomIds(getClearedRoomIds(profile));
     });
   }, []);
+
+  // Load the inventory (incl. equipped items) whenever the tower is opened
+  useEffect(() => {
+    if (currentScreen !== 'tower' || !player) return;
+    let active = true;
+    void fetchPlayerInventory(player.uid).then((items) => {
+      if (active) setInventory(items);
+    });
+    return () => {
+      active = false;
+    };
+  }, [currentScreen, player?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const goToTower = () => {
+    if (!player) {
+      setAuthError(null);
+      setCurrentScreen('login');
+      return;
+    }
+    setInventory(null); // force a fresh load (equipment may have changed)
+    setCurrentScreen('tower');
+  };
+
+  const handlePlayerStateChange = (next: PlayerState) => {
+    setPlayer((prev) => (prev ? { ...prev, player_state: next } : prev));
+  };
 
   const handleAuthSubmit = async (
     e: FormEvent<HTMLFormElement>,
@@ -68,7 +92,6 @@ export default function App() {
           : await loginPlayer(trimmedUsername, password);
 
       setPlayer(profile);
-      setClearedRoomIds(getClearedRoomIds(profile));
       setUsername('');
       setPassword('');
       setCurrentScreen('menu');
@@ -84,31 +107,15 @@ export default function App() {
   const handleLogout = async () => {
     await logoutPlayer();
     setPlayer(null);
-    setClearedRoomIds([]);
-    if (currentScreen === 'equipment') {
+    setInventory(null);
+    if (currentScreen === 'equipment' || currentScreen === 'tower') {
       setCurrentScreen('menu');
     }
   };
 
-  const markRoomCleared = (roomId: number) => {
-    setClearedRoomIds((prev) =>
-      prev.includes(roomId) ? prev : [...prev, roomId],
-    );
-    if (player) {
-      setPlayer((prev) =>
-        prev
-          ? {
-              ...prev,
-              game_states: prev.game_states.map((row) =>
-                row.current_room === roomId
-                  ? { ...row, is_room_cleared: true }
-                  : row,
-              ),
-            }
-          : null,
-      );
-      void updateRoomCleared(player.uid, roomId, true);
-    }
+  const openEquipment = (from: Screen) => {
+    setEquipmentReturnScreen(from);
+    setCurrentScreen('equipment');
   };
 
   const isMenuScreen =
@@ -129,11 +136,11 @@ export default function App() {
             </p>
           )}
 
-          <button type="button" onClick={() => setCurrentScreen('tower')}>
+          <button type="button" onClick={goToTower}>
             New Game
           </button>
           {player && (
-            <button type="button" onClick={() => setCurrentScreen('equipment')}>
+            <button type="button" onClick={() => openEquipment('menu')}>
               Equipment
             </button>
           )}
@@ -234,25 +241,37 @@ export default function App() {
         </form>
       )}
 
-      {/* TOWER MAP SCREEN */}
-      {currentScreen === 'tower' && (
-        <TowerMap
-          clearedRoomIds={clearedRoomIds}
-          onBack={() => setCurrentScreen('menu')}
-          onSelectRoom={(level, room) => {
-            setActiveSelection({ level, room });
-            setCurrentScreen('battle');
-          }}
-        />
-      )}
+      {/* THE ENDLESS CHAMBER (single repeatable room) */}
+      {currentScreen === 'tower' &&
+        player &&
+        (inventory ? (
+          <TowerMap
+            uid={player.uid}
+            playerState={player.player_state}
+            inventory={inventory}
+            monsters={MONSTER_TEMPLATES}
+            onPlayerStateChange={handlePlayerStateChange}
+            onInventoryChange={setInventory}
+            onOpenEquipment={() => openEquipment('tower')}
+            onBack={() => setCurrentScreen('menu')}
+          />
+        ) : (
+          <div className="screen-stack">
+            <p>Loading chamber...</p>
+          </div>
+        ))}
 
       {/* EQUIPMENT & INVENTORY SCREEN */}
       {currentScreen === 'equipment' &&
         (player ? (
           <EquipmentScreen
             playerId={player.uid}
-            maxSlots={40}
-            onBack={() => setCurrentScreen('menu')}
+            maxSlots={MAX_EQUIPPED_SLOTS}
+            onBack={() =>
+              equipmentReturnScreen === 'tower'
+                ? goToTower()
+                : setCurrentScreen(equipmentReturnScreen)
+            }
           />
         ) : (
           <div className="screen-stack">
@@ -265,30 +284,6 @@ export default function App() {
             </button>
           </div>
         ))}
-
-      {/* ROOM BATTLE SCREEN */}
-      {currentScreen === 'battle' && activeSelection && (
-        <div className="screen-stack">
-          <h2>
-            {activeSelection.level.title} — {activeSelection.room.name}
-          </h2>
-          <p>{activeSelection.room.description}</p>
-
-          <button
-            type="button"
-            onClick={() => {
-              markRoomCleared(activeSelection.room.id);
-              setCurrentScreen('tower');
-            }}
-          >
-            Complete Room (Test Clear)
-          </button>
-
-          <button type="button" onClick={() => setCurrentScreen('tower')}>
-            Retreat to Tower
-          </button>
-        </div>
-      )}
 
       {/* TUTORIAL SCREEN */}
       {currentScreen === 'tutorial' && (
