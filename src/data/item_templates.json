@@ -43,7 +43,7 @@
       "attack": 0,
       "def": 0,
       "element_value": 0,
-      "heal": 6
+      "heal": 10
     },
     "image_url": "/item/minor_healing_draught.png"
   },
@@ -100,14 +100,14 @@
     "name": "Greater Elixir",
     "description": "Restores a strong amount of health when used.",
     "item_type": "consumable",
-    "rarity": 1,
+    "rarity": 3,
     "element_id": null,
     "stat_modifiers": {
       "hp": 0,
       "attack": 0,
       "def": 0,
       "element_value": 0,
-      "heal": 17
+      "heal": 80
     },
     "image_url": "/item/greater_elixir.png"
   },
@@ -142,5 +142,821 @@
       "heal": 0
     },
     "image_url": "/item/titan_bastion.png"
+  },
+  {
+    "item_id": 10,
+    "name": "Worn Leather Cap",
+    "description": "A scuffed cap that has seen better chambers.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 10,
+      "attack": 0,
+      "def": 1,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/worn_leather_cap.png"
+  },
+  {
+    "item_id": 11,
+    "name": "Chipped Dagger",
+    "description": "Small, nicked, and still pointy enough.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 3,
+      "def": 0,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/chipped_dagger.png"
+  },
+  {
+    "item_id": 12,
+    "name": "Frayed Cloth Tunic",
+    "description": "Thin cloth that barely counts as armor.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 30,
+      "attack": 0,
+      "def": 3,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/frayed_cloth_tunic.png"
+  },
+  {
+    "item_id": 13,
+    "name": "Wooden Club",
+    "description": "A sturdy branch with ambition.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 4,
+      "def": 0,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/wooden_club.png"
+  },
+  {
+    "item_id": 14,
+    "name": "Tattered Cloak",
+    "description": "Keeps the drafts off, and a little more.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 10,
+      "attack": 0,
+      "def": 2,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/tattered_cloak.png"
+  },
+  {
+    "item_id": 15,
+    "name": "Bent Iron Spear",
+    "description": "Slightly crooked, but it still reaches.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 6,
+      "def": 0,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/bent_iron_spear.png"
+  },
+  {
+    "item_id": 16,
+    "name": "Cracked Wooden Shield",
+    "description": "Holds together out of sheer stubbornness.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 10,
+      "attack": 0,
+      "def": 4,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/cracked_wooden_shield.png"
+  },
+  {
+    "item_id": 17,
+    "name": "Pilgrim's Sandals",
+    "description": "Well-walked footwear that eases the journey.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 40,
+      "attack": 0,
+      "def": 1,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/pilgrim_s_sandals.png"
+  },
+  {
+    "item_id": 18,
+    "name": "Rusted Hand Axe",
+    "description": "Heavy, ugly, and surprisingly effective.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 8,
+      "def": 0,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/rusted_hand_axe.png"
+  },
+  {
+    "item_id": 19,
+    "name": "Hempen Gloves",
+    "description": "Rough gloves with a firm grip.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 2,
+      "def": 2,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/hempen_gloves.png"
+  },
+  {
+    "item_id": 20,
+    "name": "Bone Charm",
+    "description": "A rattling trinket that sharpens the nerves.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 10,
+      "attack": 2,
+      "def": 0,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/bone_charm.png"
+  },
+  {
+    "item_id": 21,
+    "name": "Straw-Stuffed Vest",
+    "description": "Padded with questionable filling.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 60,
+      "attack": 0,
+      "def": 2,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/straw_stuffed_vest.png"
+  },
+  {
+    "item_id": 22,
+    "name": "Cinder Pebble Ring",
+    "description": "A ring holding a faintly warm stone.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": 1,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 3,
+      "def": 0,
+      "element_value": 3,
+      "heal": 0
+    },
+    "image_url": "/item/cinder_pebble_ring.png"
+  },
+  {
+    "item_id": 23,
+    "name": "Damp Moss Charm",
+    "description": "A clump of living moss on a cord.",
+    "item_type": "equipment",
+    "rarity": 1,
+    "element_id": 4,
+    "stat_modifiers": {
+      "hp": 20,
+      "attack": 0,
+      "def": 0,
+      "element_value": 4,
+      "heal": 0
+    },
+    "image_url": "/item/damp_moss_charm.png"
+  },
+  {
+    "item_id": 24,
+    "name": "Stale Ration",
+    "description": "Hard as stone, but it keeps you going.",
+    "item_type": "consumable",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 5
+    },
+    "image_url": "/item/stale_ration.png"
+  },
+  {
+    "item_id": 25,
+    "name": "Bitter Herb Tea",
+    "description": "Foul-tasting but soothing.",
+    "item_type": "consumable",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 15
+    },
+    "image_url": "/item/bitter_herb_tea.png"
+  },
+  {
+    "item_id": 26,
+    "name": "Crushed Berry Salve",
+    "description": "Sticky, sweet, and surprisingly effective.",
+    "item_type": "consumable",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 20
+    },
+    "image_url": "/item/crushed_berry_salve.png"
+  },
+  {
+    "item_id": 27,
+    "name": "Traveler's Waterskin",
+    "description": "Cool, clean water that steadies the body.",
+    "item_type": "consumable",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 25
+    },
+    "image_url": "/item/traveler_s_waterskin.png"
+  },
+  {
+    "item_id": 28,
+    "name": "Honeyed Oat Cake",
+    "description": "A dense cake that restores your strength.",
+    "item_type": "consumable",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 30
+    },
+    "image_url": "/item/honeyed_oat_cake.png"
+  },
+  {
+    "item_id": 29,
+    "name": "Apothecary's Tonic",
+    "description": "A properly brewed remedy from a real apothecary.",
+    "item_type": "consumable",
+    "rarity": 1,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 40
+    },
+    "image_url": "/item/apothecary_s_tonic.png"
+  },
+  {
+    "item_id": 30,
+    "name": "Flamebrand Sabre",
+    "description": "A curved blade that glows at the edge.",
+    "item_type": "equipment",
+    "rarity": 2,
+    "element_id": 1,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 7,
+      "def": 0,
+      "element_value": 4,
+      "heal": 0
+    },
+    "image_url": "/item/flamebrand_sabre.png"
+  },
+  {
+    "item_id": 31,
+    "name": "Tidecaller Trident",
+    "description": "Drips with seawater no matter where you are.",
+    "item_type": "equipment",
+    "rarity": 2,
+    "element_id": 2,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 6,
+      "def": 0,
+      "element_value": 5,
+      "heal": 0
+    },
+    "image_url": "/item/tidecaller_trident.png"
+  },
+  {
+    "item_id": 32,
+    "name": "Quakeshard Maul",
+    "description": "Each swing rumbles the ground.",
+    "item_type": "equipment",
+    "rarity": 2,
+    "element_id": 3,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 9,
+      "def": 0,
+      "element_value": 3,
+      "heal": 0
+    },
+    "image_url": "/item/quakeshard_maul.png"
+  },
+  {
+    "item_id": 33,
+    "name": "Thornwood Bow",
+    "description": "Strung with living vine.",
+    "item_type": "equipment",
+    "rarity": 2,
+    "element_id": 4,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 7,
+      "def": 0,
+      "element_value": 5,
+      "heal": 0
+    },
+    "image_url": "/item/thornwood_bow.png"
+  },
+  {
+    "item_id": 34,
+    "name": "Steelbound Gauntlets",
+    "description": "Heavy gauntlets that hum when struck.",
+    "item_type": "equipment",
+    "rarity": 2,
+    "element_id": 5,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 3,
+      "def": 6,
+      "element_value": 3,
+      "heal": 0
+    },
+    "image_url": "/item/steelbound_gauntlets.png"
+  },
+  {
+    "item_id": 35,
+    "name": "Gale Dancer Cloak",
+    "description": "Light as air and always in motion.",
+    "item_type": "equipment",
+    "rarity": 2,
+    "element_id": 8,
+    "stat_modifiers": {
+      "hp": 30,
+      "attack": 0,
+      "def": 5,
+      "element_value": 4,
+      "heal": 0
+    },
+    "image_url": "/item/gale_dancer_cloak.png"
+  },
+  {
+    "item_id": 36,
+    "name": "Knight's Cuirass",
+    "description": "A well-made breastplate of a fallen order.",
+    "item_type": "equipment",
+    "rarity": 2,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 50,
+      "attack": 0,
+      "def": 8,
+      "element_value": 0,
+      "heal": 0
+    },
+    "image_url": "/item/knight_s_cuirass.png"
+  },
+  {
+    "item_id": 37,
+    "name": "Spiritglass Pendant",
+    "description": "A pendant that whispers protective wards.",
+    "item_type": "equipment",
+    "rarity": 2,
+    "element_id": 9,
+    "stat_modifiers": {
+      "hp": 20,
+      "attack": 0,
+      "def": 4,
+      "element_value": 5,
+      "heal": 0
+    },
+    "image_url": "/item/spiritglass_pendant.png"
+  },
+  {
+    "item_id": 38,
+    "name": "Healing Draught",
+    "description": "A reliable potion that mends wounds.",
+    "item_type": "consumable",
+    "rarity": 2,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 50
+    },
+    "image_url": "/item/healing_draught.png"
+  },
+  {
+    "item_id": 39,
+    "name": "Vitality Tonic",
+    "description": "A fortifying brew that restores strength.",
+    "item_type": "consumable",
+    "rarity": 2,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 55
+    },
+    "image_url": "/item/vitality_tonic.png"
+  },
+  {
+    "item_id": 40,
+    "name": "Rejuvenating Salve",
+    "description": "Rubbed into wounds, it knits flesh swiftly.",
+    "item_type": "consumable",
+    "rarity": 2,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 60
+    },
+    "image_url": "/item/rejuvenating_salve.png"
+  },
+  {
+    "item_id": 41,
+    "name": "Sage's Brew",
+    "description": "A bitter blend steeped by a veteran healer.",
+    "item_type": "consumable",
+    "rarity": 2,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 65
+    },
+    "image_url": "/item/sage_s_brew.png"
+  },
+  {
+    "item_id": 42,
+    "name": "Moonpetal Elixir",
+    "description": "Silvery petals steeped under moonlight.",
+    "item_type": "consumable",
+    "rarity": 2,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 70
+    },
+    "image_url": "/item/moonpetal_elixir.png"
+  },
+  {
+    "item_id": 43,
+    "name": "Infernal Cleaver",
+    "description": "A cleaver forged in a demon's furnace.",
+    "item_type": "equipment",
+    "rarity": 3,
+    "element_id": 1,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 10,
+      "def": 0,
+      "element_value": 6,
+      "heal": 0
+    },
+    "image_url": "/item/infernal_cleaver.png"
+  },
+  {
+    "item_id": 44,
+    "name": "Leviathan Bulwark",
+    "description": "A shield cut from the scale of a sea beast.",
+    "item_type": "equipment",
+    "rarity": 3,
+    "element_id": 2,
+    "stat_modifiers": {
+      "hp": 50,
+      "attack": 0,
+      "def": 9,
+      "element_value": 3,
+      "heal": 0
+    },
+    "image_url": "/item/leviathan_bulwark.png"
+  },
+  {
+    "item_id": 45,
+    "name": "Obsidian Plate",
+    "description": "Black volcanic armor, cold to the touch.",
+    "item_type": "equipment",
+    "rarity": 3,
+    "element_id": 3,
+    "stat_modifiers": {
+      "hp": 60,
+      "attack": 0,
+      "def": 10,
+      "element_value": 2,
+      "heal": 0
+    },
+    "image_url": "/item/obsidian_plate.png"
+  },
+  {
+    "item_id": 46,
+    "name": "Verdant Warbow",
+    "description": "A great bow that grows stronger with each shot.",
+    "item_type": "equipment",
+    "rarity": 3,
+    "element_id": 4,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 11,
+      "def": 0,
+      "element_value": 6,
+      "heal": 0
+    },
+    "image_url": "/item/verdant_warbow.png"
+  },
+  {
+    "item_id": 47,
+    "name": "Glacial Aegis",
+    "description": "Ancient ice that has never melted.",
+    "item_type": "equipment",
+    "rarity": 3,
+    "element_id": 6,
+    "stat_modifiers": {
+      "hp": 40,
+      "attack": 0,
+      "def": 8,
+      "element_value": 5,
+      "heal": 0
+    },
+    "image_url": "/item/glacial_aegis.png"
+  },
+  {
+    "item_id": 48,
+    "name": "Tempest Halberd",
+    "description": "Wind howls around its blade.",
+    "item_type": "equipment",
+    "rarity": 3,
+    "element_id": 8,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 10,
+      "def": 0,
+      "element_value": 7,
+      "heal": 0
+    },
+    "image_url": "/item/tempest_halberd.png"
+  },
+  {
+    "item_id": 49,
+    "name": "Grand Restorative",
+    "description": "A potent concoction that rapidly closes wounds.",
+    "item_type": "consumable",
+    "rarity": 3,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 75
+    },
+    "image_url": "/item/grand_restorative.png"
+  },
+  {
+    "item_id": 50,
+    "name": "Phial of Renewal",
+    "description": "Glows faintly and tastes of spring rain.",
+    "item_type": "consumable",
+    "rarity": 3,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 85
+    },
+    "image_url": "/item/phial_of_renewal.png"
+  },
+  {
+    "item_id": 51,
+    "name": "Embersong Tonic",
+    "description": "Warms from the inside and mends what's broken.",
+    "item_type": "consumable",
+    "rarity": 3,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 90
+    },
+    "image_url": "/item/embersong_tonic.png"
+  },
+  {
+    "item_id": 52,
+    "name": "Elixir of the Deep",
+    "description": "Brewed from the roots of a drowned forest.",
+    "item_type": "consumable",
+    "rarity": 3,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 95
+    },
+    "image_url": "/item/elixir_of_the_deep.png"
+  },
+  {
+    "item_id": 53,
+    "name": "Soulrender",
+    "description": "A blade said to cut the spirit itself.",
+    "item_type": "equipment",
+    "rarity": 4,
+    "element_id": 9,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 18,
+      "def": 0,
+      "element_value": 14,
+      "heal": 0
+    },
+    "image_url": "/item/soulrender.png"
+  },
+  {
+    "item_id": 54,
+    "name": "Stormking's Crown",
+    "description": "The crown of a king who commanded lightning.",
+    "item_type": "equipment",
+    "rarity": 4,
+    "element_id": 7,
+    "stat_modifiers": {
+      "hp": 80,
+      "attack": 0,
+      "def": 14,
+      "element_value": 10,
+      "heal": 0
+    },
+    "image_url": "/item/stormking_s_crown.png"
+  },
+  {
+    "item_id": 55,
+    "name": "Yggdrasil Mantle",
+    "description": "Woven from the branches of the world tree.",
+    "item_type": "equipment",
+    "rarity": 4,
+    "element_id": 4,
+    "stat_modifiers": {
+      "hp": 120,
+      "attack": 0,
+      "def": 16,
+      "element_value": 8,
+      "heal": 0
+    },
+    "image_url": "/item/yggdrasil_mantle.png"
+  },
+  {
+    "item_id": 56,
+    "name": "Thunderlord's Spear",
+    "description": "Hurled once, it was never seen to miss.",
+    "item_type": "equipment",
+    "rarity": 4,
+    "element_id": 7,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 16,
+      "def": 0,
+      "element_value": 12,
+      "heal": 0
+    },
+    "image_url": "/item/thunderlord_s_spear.png"
+  },
+  {
+    "item_id": 57,
+    "name": "Phoenix Heart Elixir",
+    "description": "Warm as a living flame, it restores a great amount of health.",
+    "item_type": "consumable",
+    "rarity": 4,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 100
+    },
+    "image_url": "/item/phoenix_heart_elixir.png"
+  },
+  {
+    "item_id": 58,
+    "name": "Nectar of the Gods",
+    "description": "A single sip floods the body with vigor.",
+    "item_type": "consumable",
+    "rarity": 4,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 130
+    },
+    "image_url": "/item/nectar_of_the_gods.png"
+  },
+  {
+    "item_id": 59,
+    "name": "Angel's Tear",
+    "description": "A crystallized tear that mends nearly any wound.",
+    "item_type": "consumable",
+    "rarity": 4,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 160
+    },
+    "image_url": "/item/angel_s_tear.png"
+  },
+  {
+    "item_id": 60,
+    "name": "Elixir of Immortality",
+    "description": "Restores the body from the brink of death.",
+    "item_type": "consumable",
+    "rarity": 4,
+    "element_id": null,
+    "stat_modifiers": {
+      "hp": 0,
+      "attack": 0,
+      "def": 0,
+      "element_value": 0,
+      "heal": 200
+    },
+    "image_url": "/item/elixir_of_immortality.png"
   }
 ]

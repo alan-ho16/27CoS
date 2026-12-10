@@ -123,7 +123,7 @@ function createItemTemplates(filePath = 'items.txt'): GeneratedItemTemplate[] {
       rarity = 2;
     } else if (actualPower >= 15 && actualPower <= 19) {
       rarity = 3;
-    } else if (actualPower >= 20 && actualPower <= 30) {
+    } else if (actualPower >= 20 && actualPower <= 40) {
       rarity = 4;
     } else {
       throw new Error(
