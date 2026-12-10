@@ -7,6 +7,8 @@ import type { ItemTemplate, MonsterTemplate } from '../types/data_structures';
 export const ITEM_TEMPLATES = itemTemplatesJson as ItemTemplate[];
 export const MONSTER_TEMPLATES = monsterTemplatesJson as MonsterTemplate[];
 
+const BATCH_SIZE = 450;
+
 /**
  * Seeds all itemTemplates and monsterTemplates into Firestore.
  * Requires temporary write access in firestore.rules while running.
@@ -19,19 +21,29 @@ export async function seedTemplatesToFirestore(): Promise<{
     throw new Error('Firebase is not configured.');
   }
 
-  const batch = writeBatch(db);
+  const firestoreDb = db;
+  const writes: Array<(batch: ReturnType<typeof writeBatch>) => void> = [];
 
-  for (const item of ITEM_TEMPLATES) {
-    const itemRef = doc(db, 'itemTemplates', String(item.item_id));
-    batch.set(itemRef, item);
+  ITEM_TEMPLATES.forEach((item) => {
+    const itemRef = doc(firestoreDb, 'itemTemplates', String(item.item_id));
+    writes.push((batch) => batch.set(itemRef, item));
+  });
+
+  MONSTER_TEMPLATES.forEach((monster) => {
+    const monsterRef = doc(
+      firestoreDb,
+      'monsterTemplates',
+      String(monster.monster_id),
+    );
+    writes.push((batch) => batch.set(monsterRef, monster));
+  });
+
+  // Airbnb should allow standard index for loops
+  for (let i = 0; i < writes.length; i += BATCH_SIZE) {
+    const batch = writeBatch(firestoreDb);
+    writes.slice(i, i + BATCH_SIZE).forEach((applyWrite) => applyWrite(batch));
+    await batch.commit();
   }
-
-  for (const monster of MONSTER_TEMPLATES) {
-    const monsterRef = doc(db, 'monsterTemplates', String(monster.monster_id));
-    batch.set(monsterRef, monster);
-  }
-
-  await batch.commit();
 
   return {
     itemsSeeded: ITEM_TEMPLATES.length,

@@ -48,9 +48,10 @@ export default function App() {
     });
   }, []);
 
+  const playerUid = player?.uid;
   // Load the inventory (incl. equipped items) whenever the tower is opened
   useEffect(() => {
-    if (currentScreen !== 'tower' || !player) return;
+    if (currentScreen !== 'tower' || !playerUid) return;
     let active = true;
     void fetchPlayerInventory(player.uid).then((items) => {
       if (active) setInventory(items);
@@ -58,7 +59,7 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [currentScreen, player?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [currentScreen, playerUid]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const goToTower = () => {
     if (!player) {
@@ -118,6 +119,13 @@ export default function App() {
     setCurrentScreen('equipment');
   };
 
+  const handleEquipmentBack = () => {
+    if (equipmentReturnScreen === 'tower') {
+      goToTower();
+      return;
+    }
+    setCurrentScreen(equipmentReturnScreen);
+  };
   const isMenuScreen =
     currentScreen === 'menu' ||
     currentScreen === 'login' ||
@@ -267,11 +275,7 @@ export default function App() {
           <EquipmentScreen
             playerId={player.uid}
             maxSlots={MAX_EQUIPPED_SLOTS}
-            onBack={() =>
-              equipmentReturnScreen === 'tower'
-                ? goToTower()
-                : setCurrentScreen(equipmentReturnScreen)
-            }
+            onBack={handleEquipmentBack}
           />
         ) : (
           <div className="screen-stack">

@@ -68,7 +68,7 @@ export function resolvePlayerActiveElement(
     return null;
   }
 
-  elementalItems.sort((a, b) => {
+  const sortedItems = [...elementalItems].sort((a, b) => {
     const aVal = a.stat_modifiers.element_value ?? 0;
     const bVal = b.stat_modifiers.element_value ?? 0;
     if (bVal !== aVal) return bVal - aVal;
@@ -76,7 +76,7 @@ export function resolvePlayerActiveElement(
     return a.item_id - b.item_id;
   });
 
-  return elementalItems[0].element_id;
+  return sortedItems[0].element_id;
 }
 
 /**
@@ -89,17 +89,22 @@ export function computePlayerCombatStats(
 ): ComputedPlayerCombatStats {
   const equippedItems = inventory.filter((item) => item.is_equipped);
 
-  let bonusHp = 0;
-  let bonusAttack = 0;
-  let bonusDefense = 0;
-  let bonusElementValue = 0;
-
-  for (const item of equippedItems) {
-    bonusHp += item.stat_modifiers.hp ?? 0;
-    bonusAttack += item.stat_modifiers.attack ?? 0;
-    bonusDefense += item.stat_modifiers.def ?? 0;
-    bonusElementValue += item.stat_modifiers.element_value ?? 0;
-  }
+  const bonusHp = equippedItems.reduce(
+    (sum, item) => sum + (item.stat_modifiers.hp ?? 0),
+    0,
+  );
+  const bonusAttack = equippedItems.reduce(
+    (sum, item) => sum + (item.stat_modifiers.attack ?? 0),
+    0,
+  );
+  const bonusDefense = equippedItems.reduce(
+    (sum, item) => sum + (item.stat_modifiers.def ?? 0),
+    0,
+  );
+  const bonusElementValue = equippedItems.reduce(
+    (sum, item) => sum + (item.stat_modifiers.element_value ?? 0),
+    0,
+  );
 
   const maxHp = Math.max(1, playerState.max_hp + bonusHp);
   const rawAttack = Math.max(0, playerState.base_attack + bonusAttack);

@@ -71,7 +71,7 @@ async function fetchPlayerGameStates(uid: string): Promise<GameStateRow[]> {
   return snap.docs.map((d) => d.data() as GameStateRow);
 }
 
-/* ---------- Profile ---------- */
+/* Profile  */
 
 const inFlightProfiles = new Map<string, Promise<PlayerProfile>>();
 
@@ -94,7 +94,8 @@ export async function fetchOrCreateProfile(
       };
     }
 
-    const playerRef = doc(db, 'players', uid);
+    const database = db;
+    const playerRef = doc(database, 'players', uid);
     const snap = await getDoc(playerRef);
 
     if (snap.exists()) {
@@ -103,17 +104,17 @@ export async function fetchOrCreateProfile(
 
       if (gameStates.length === 0) {
         gameStates = createInitialGameStates(uid);
-        const batch = writeBatch(db);
-        for (const row of gameStates) {
+        const batch = writeBatch(database);
+        gameStates.forEach((row) => {
           const roomRef = doc(
-            db,
+            database,
             'players',
             uid,
             'gameState',
             String(row.current_room),
           );
           batch.set(roomRef, row);
-        }
+        });
         await batch.commit();
       }
 
@@ -134,21 +135,27 @@ export async function fetchOrCreateProfile(
     const batch = writeBatch(db);
     batch.set(playerRef, initialDoc);
 
-    for (const row of initialGameStates) {
+    initialGameStates.forEach((row) => {
       const roomRef = doc(
-        db,
+        database,
         'players',
         uid,
         'gameState',
         String(row.current_room),
       );
       batch.set(roomRef, row);
-    }
+    });
 
-    for (const item of createMockInventory(uid)) {
-      const invRef = doc(db, 'players', uid, 'inventory', item.inventory_id);
+    createMockInventory(uid).forEach((item) => {
+      const invRef = doc(
+        database,
+        'players',
+        uid,
+        'inventory',
+        item.inventory_id,
+      );
       batch.set(invRef, item);
-    }
+    });
 
     await batch.commit();
 
@@ -171,7 +178,7 @@ export async function updatePlayerState(
   uid: string,
   updates: Partial<PlayerState>,
 ): Promise<void> {
-  if (!db) return;
+  if (!db || Object.keys(updates).length === 0) return;
 
   const playerRef = doc(db, 'players', uid);
   const payload = Object.fromEntries(
@@ -183,7 +190,7 @@ export async function updatePlayerState(
   await updateDoc(playerRef, payload);
 }
 
-/* ---------- Auth (typed email as-is, or username -> fake email) ---------- */
+/* Auth stuff with an email or fake email */
 
 const EMAIL_DOMAIN = 'chambers.local';
 

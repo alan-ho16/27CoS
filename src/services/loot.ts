@@ -29,15 +29,16 @@ function rollRarityTier(): number | null {
     .map(([tier, weight]) => ({ tier: Number(tier), weight }))
     .filter(({ tier }) => ITEM_TEMPLATES.some((t) => tierOf(t) === tier));
 
-  const total = available.reduce((sum, e) => sum + e.weight, 0);
+  const total = available.reduce((sum, entry) => sum + entry.weight, 0);
   if (total === 0) return null;
 
-  let roll = Math.random() * total;
-  for (const entry of available) {
-    roll -= entry.weight;
-    if (roll < 0) return entry.tier;
-  }
-  return available[available.length - 1].tier;
+  let remaining = Math.random() * total;
+  const matched = available.find((entry) => {
+    remaining -= entry.weight;
+    return remaining < 0;
+  });
+
+  return matched ? matched.tier : available[available.length - 1].tier;
 }
 
 /** Rolls one rarity, then picks LOOTBOX_SIZE items (duplicates allowed) of that rarity. */
@@ -46,6 +47,8 @@ export function rollLootbox(): ItemTemplate[] {
   if (tier === null) return [];
 
   const pool = ITEM_TEMPLATES.filter((t) => tierOf(t) === tier);
+  if (pool.length === 0) return [];
+
   return Array.from(
     { length: LOOTBOX_SIZE },
     () => pool[Math.floor(Math.random() * pool.length)],
@@ -57,12 +60,15 @@ export async function openLootbox(uid: string): Promise<ItemTemplate[]> {
   const items = rollLootbox();
 
   const counts = new Map<number, number>();
-  for (const item of items) {
+  items.forEach((item) => {
     counts.set(item.item_id, (counts.get(item.item_id) ?? 0) + 1);
-  }
-  for (const [itemId, amount] of counts) {
-    await grantInventoryItem(uid, itemId, amount);
-  }
+  });
+
+  const grants: Promise<unknown>[] = [];
+  counts.forEach((amount, itemId) => {
+    grants.push(grantInventoryItem(uid, itemId, amount));
+  });
+  await Promise.all(grants);
 
   return items;
 }
@@ -74,8 +80,9 @@ export function mergeGrantedItems(
   playerId: number | string,
 ): EquipmentItem[] {
   const next = [...inventory];
-  for (const template of granted) {
-    const idx = next.findIndex((i) => i.item_id === template.item_id);
+
+  granted.forEach((template) => {
+    const idx = next.findIndex((entry) => entry.item_id === template.item_id);
     if (idx >= 0) {
       next[idx] = { ...next[idx], quantity: next[idx].quantity + 1 };
     } else {
@@ -88,6 +95,7 @@ export function mergeGrantedItems(
         image_url: template.image_url ?? `/item/item_${template.item_id}.png`,
       });
     }
-  }
+  });
+
   return next;
 }
