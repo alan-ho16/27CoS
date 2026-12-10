@@ -944,19 +944,19 @@
     "image_url": "/item/angel_s_tear.png"
   },
   {
-    "item_id": 60,
-    "name": "Elixir of Immortality",
-    "description": "Restores the body from the brink of death.",
-    "item_type": "consumable",
+    "item_id": 62,
+    "name": "Jennifer's Cookie Whisk",
+    "description": "It makes great cookies.",
+    "item_type": "equipment",
     "rarity": 4,
     "element_id": null,
     "stat_modifiers": {
       "hp": 0,
-      "attack": 0,
+      "attack": 16,
       "def": 0,
-      "element_value": 0,
-      "heal": 200
+      "element_value": 12,
+      "heal": 0
     },
-    "image_url": "/item/elixir_of_immortality.png"
+    "image_url": "/item/whisk.png"
   }
 ]

@@ -4,7 +4,7 @@ description: A fierce basilisk encountered within the chambers.
 hp: 250
 attack: 12
 def: 8
-element_id: null
+element_id: 3
 image_url: /monsters/basilisk.png
 
 ---
@@ -15,7 +15,7 @@ description: A fierce boogeyman encountered within the chambers.
 hp: 300
 attack: 15
 def: 10
-element_id: null
+element_id: 9
 image_url: /monsters/boogeyman.png
 
 ---
@@ -26,7 +26,7 @@ description: A fierce chicken encountered within the chambers.
 hp: 350
 attack: 18
 def: 12
-element_id: null
+element_id: 8
 image_url: /monsters/chicken.png
 
 ---
@@ -37,7 +37,7 @@ description: A fierce coin encountered within the chambers.
 hp: 400
 attack: 20
 def: 15
-element_id: null
+element_id: 5
 image_url: /monsters/coin.png
 
 ---
@@ -48,7 +48,7 @@ description: A fierce dark elf encountered within the chambers.
 hp: 800
 attack: 40
 def: 30
-element_id: null
+element_id: 6
 image_url: /monsters/dark_elf.png
 
 ---
@@ -59,7 +59,7 @@ description: A fierce dark sorcerer encountered within the chambers.
 hp: 700
 attack: 35
 def: 25
-element_id: null
+element_id: 7
 image_url: /monsters/dark_sorcerer.png
 
 ---
@@ -70,7 +70,7 @@ description: A fierce fire sprite encountered within the chambers.
 hp: 450
 attack: 22
 def: 18
-element_id: null
+element_id: 1
 image_url: /monsters/fire_sprite.png
 
 ---
@@ -81,7 +81,7 @@ description: A fierce fleshy dragon encountered within the chambers.
 hp: 900
 attack: 45
 def: 35
-element_id: null
+element_id: 3
 image_url: /monsters/fleshy_dragon.png
 
 ---
@@ -92,7 +92,7 @@ description: A fierce goblin encountered within the chambers.
 hp: 150
 attack: 8
 def: 4
-element_id: null
+element_id: 4
 image_url: /monsters/goblin.png
 
 ---
@@ -103,7 +103,7 @@ description: A fierce goblin shaman encountered within the chambers.
 hp: 1000
 attack: 50
 def: 40
-element_id: null
+element_id: 4
 image_url: /monsters/goblin_shaman.png
 
 ---
@@ -114,7 +114,7 @@ description: A fierce golden golem encountered within the chambers.
 hp: 750
 attack: 38
 def: 27
-element_id: null
+element_id: 5
 image_url: /monsters/golden_golem.png
 
 ---
@@ -125,7 +125,7 @@ description: A fierce golden knight encountered within the chambers.
 hp: 1100
 attack: 55
 def: 45
-element_id: null
+element_id: 5
 image_url: /monsters/golden_knight.png
 
 ---
@@ -136,7 +136,7 @@ description: A fierce hands encountered within the chambers.
 hp: 150
 attack: 8
 def: 4
-element_id: null
+element_id: 2
 image_url: /monsters/hands.png
 
 ---
@@ -147,7 +147,7 @@ description: A fierce leaf man encountered within the chambers.
 hp: 150
 attack: 8
 def: 4
-element_id: null
+element_id: 4
 image_url: /monsters/leaf_man.png
 
 ---
@@ -158,7 +158,7 @@ description: A fierce minotaur encountered within the chambers.
 hp: 500
 attack: 25
 def: 20
-element_id: null
+element_id: 3
 image_url: /monsters/minotaur.png
 
 ---
@@ -169,7 +169,7 @@ description: A fierce necromancer encountered within the chambers.
 hp: 550
 attack: 28
 def: 22
-element_id: null
+element_id: 9
 image_url: /monsters/necromancer.png
 
 ---
@@ -180,7 +180,7 @@ description: A slime appears! Oh, it's purple too.
 hp: 150
 attack: 8
 def: 4
-element_id: null
+element_id: 2
 image_url: /monsters/purple_slime.png
 
 ---
@@ -191,7 +191,7 @@ description: This cat looks very cute, wonder why it's in Inferno? No one knows.
 hp: 600
 attack: 30
 def: 25
-element_id: null
+element_id: 1
 image_url: /monsters/real_cat.png
 
 ---
@@ -202,7 +202,7 @@ description: A baby dragon appears! Anyways, time to eliminate it.
 hp: 150
 attack: 8
 def: 4
-element_id: null
+element_id: 1
 image_url: /monsters/red_dragon.png
 
 ---
@@ -213,7 +213,7 @@ description: A fierce red slime encountered within the chambers.
 hp: 150
 attack: 8
 def: 4
-element_id: null
+element_id: 1
 image_url: /monsters/red_slime.png
 
 ---
@@ -224,7 +224,7 @@ description: A fierce robot encountered within the chambers.
 hp: 1200
 attack: 60
 def: 50
-element_id: null
+element_id: 7
 image_url: /monsters/robot.png
 
 ---
@@ -235,7 +235,7 @@ description: What was that saying again? Thorns have pretty roses, I think.
 hp: 150
 attack: 8
 def: 4
-element_id: null
+element_id: 4
 image_url: /monsters/rose.png
 
 ---
@@ -246,7 +246,7 @@ description: A slime appears! Should be easy work.
 hp: 150
 attack: 8
 def: 4
-element_id: null
+element_id: 2
 image_url: /monsters/slime.png
 
 ---
@@ -257,7 +257,7 @@ description: A fierce spider encountered within the chambers. Hopefully you don'
 hp: 150
 attack: 8
 def: 4
-element_id: null
+element_id: 3
 image_url: /monsters/spider.png
 
 ---
@@ -268,7 +268,7 @@ description: A tempting seductress appears! You're just a soul though.
 hp: 650
 attack: 32
 def: 23
-element_id: null
+element_id: 8
 image_url: /monsters/succubus.png
 
 ---
@@ -279,7 +279,7 @@ description: An undead guardian encountered within the chambers. I don't think t
 hp: 680
 attack: 34
 def: 26
-element_id: null
+element_id: 6
 image_url: /monsters/undead_guardian.png
 
 ---
@@ -290,5 +290,5 @@ description: Very furry guy, doesn't look happy to see you. Maybe if you had mor
 hp: 1300
 attack: 65
 def: 55
-element_id: null
+element_id: 8
 image_url: /monsters/werewolf.png

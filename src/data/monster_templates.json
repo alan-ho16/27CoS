@@ -1,7 +1,7 @@
 [
   {
     "monster_id": 1,
-    "element_id": null,
+    "element_id": 3,
     "name": "Basilisk",
     "description": "A fierce basilisk encountered within the chambers.",
     "monster_class": "Elite",
@@ -14,7 +14,7 @@
   },
   {
     "monster_id": 2,
-    "element_id": null,
+    "element_id": 9,
     "name": "Ben The Boogeyman",
     "description": "A fierce boogeyman encountered within the chambers.",
     "monster_class": "Elite",
@@ -27,7 +27,7 @@
   },
   {
     "monster_id": 3,
-    "element_id": null,
+    "element_id": 8,
     "name": "Weird Chicken",
     "description": "A fierce chicken encountered within the chambers.",
     "monster_class": "Elite",
@@ -40,7 +40,7 @@
   },
   {
     "monster_id": 4,
-    "element_id": null,
+    "element_id": 5,
     "name": "Dollar General",
     "description": "A fierce coin encountered within the chambers.",
     "monster_class": "Elite",
@@ -53,7 +53,7 @@
   },
   {
     "monster_id": 5,
-    "element_id": null,
+    "element_id": 6,
     "name": "Amilsa, the fallen Dark Elf",
     "description": "A fierce dark elf encountered within the chambers.",
     "monster_class": "Boss",
@@ -66,7 +66,7 @@
   },
   {
     "monster_id": 6,
-    "element_id": null,
+    "element_id": 7,
     "name": "The Very Dark Sorcerer",
     "description": "A fierce dark sorcerer encountered within the chambers.",
     "monster_class": "Boss",
@@ -79,7 +79,7 @@
   },
   {
     "monster_id": 7,
-    "element_id": null,
+    "element_id": 1,
     "name": "Lord Fire",
     "description": "A fierce fire sprite encountered within the chambers.",
     "monster_class": "Elite",
@@ -92,7 +92,7 @@
   },
   {
     "monster_id": 8,
-    "element_id": null,
+    "element_id": 3,
     "name": "Fleshy Dragon",
     "description": "A fierce fleshy dragon encountered within the chambers.",
     "monster_class": "Boss",
@@ -105,7 +105,7 @@
   },
   {
     "monster_id": 9,
-    "element_id": null,
+    "element_id": 4,
     "name": "Hubbob",
     "description": "A fierce goblin encountered within the chambers.",
     "monster_class": "Minion",
@@ -118,7 +118,7 @@
   },
   {
     "monster_id": 10,
-    "element_id": null,
+    "element_id": 4,
     "name": "Hubbob's Dad",
     "description": "A fierce goblin shaman encountered within the chambers.",
     "monster_class": "Boss",
@@ -131,7 +131,7 @@
   },
   {
     "monster_id": 11,
-    "element_id": null,
+    "element_id": 5,
     "name": "Golden Golem",
     "description": "A fierce golden golem encountered within the chambers.",
     "monster_class": "Boss",
@@ -144,7 +144,7 @@
   },
   {
     "monster_id": 12,
-    "element_id": null,
+    "element_id": 5,
     "name": "Shiny Man",
     "description": "A fierce golden knight encountered within the chambers.",
     "monster_class": "Boss",
@@ -157,7 +157,7 @@
   },
   {
     "monster_id": 13,
-    "element_id": null,
+    "element_id": 2,
     "name": "Manicured Hands",
     "description": "A fierce hands encountered within the chambers.",
     "monster_class": "Minion",
@@ -170,7 +170,7 @@
   },
   {
     "monster_id": 14,
-    "element_id": null,
+    "element_id": 4,
     "name": "Leaf Man",
     "description": "A fierce leaf man encountered within the chambers.",
     "monster_class": "Minion",
@@ -183,7 +183,7 @@
   },
   {
     "monster_id": 15,
-    "element_id": null,
+    "element_id": 3,
     "name": "Minotaur",
     "description": "A fierce minotaur encountered within the chambers.",
     "monster_class": "Elite",
@@ -196,7 +196,7 @@
   },
   {
     "monster_id": 16,
-    "element_id": null,
+    "element_id": 9,
     "name": "Necromancer",
     "description": "A fierce necromancer encountered within the chambers.",
     "monster_class": "Elite",
@@ -209,7 +209,7 @@
   },
   {
     "monster_id": 17,
-    "element_id": null,
+    "element_id": 2,
     "name": "Carrie, the Carrion Devourer",
     "description": "A slime appears! Oh, it's purple too.",
     "monster_class": "Minion",
@@ -222,7 +222,7 @@
   },
   {
     "monster_id": 18,
-    "element_id": null,
+    "element_id": 1,
     "name": "Definitely A Cat",
     "description": "This cat looks very cute, wonder why it's in Inferno? No one knows.",
     "monster_class": "Elite",
@@ -235,7 +235,7 @@
   },
   {
     "monster_id": 19,
-    "element_id": null,
+    "element_id": 1,
     "name": "Baby Dragon",
     "description": "A baby dragon appears! Anyways, time to eliminate it.",
     "monster_class": "Minion",
@@ -248,7 +248,7 @@
   },
   {
     "monster_id": 20,
-    "element_id": null,
+    "element_id": 1,
     "name": "Red Slime",
     "description": "A fierce red slime encountered within the chambers.",
     "monster_class": "Minion",
@@ -261,7 +261,7 @@
   },
   {
     "monster_id": 21,
-    "element_id": null,
+    "element_id": 7,
     "name": "Capobot",
     "description": "A fierce robot encountered within the chambers.",
     "monster_class": "Boss",
@@ -274,7 +274,7 @@
   },
   {
     "monster_id": 22,
-    "element_id": null,
+    "element_id": 4,
     "name": "Rose",
     "description": "What was that saying again? Thorns have pretty roses, I think.",
     "monster_class": "Minion",
@@ -287,7 +287,7 @@
   },
   {
     "monster_id": 23,
-    "element_id": null,
+    "element_id": 2,
     "name": "Slime",
     "description": "A slime appears! Should be easy work.",
     "monster_class": "Minion",
@@ -300,7 +300,7 @@
   },
   {
     "monster_id": 24,
-    "element_id": null,
+    "element_id": 3,
     "name": "Spider",
     "description": "A fierce spider encountered within the chambers. Hopefully you don't have arachnophobia.",
     "monster_class": "Minion",
@@ -313,7 +313,7 @@
   },
   {
     "monster_id": 25,
-    "element_id": null,
+    "element_id": 8,
     "name": "Succubus",
     "description": "A tempting seductress appears! You're just a soul though.",
     "monster_class": "Elite",
@@ -326,7 +326,7 @@
   },
   {
     "monster_id": 26,
-    "element_id": null,
+    "element_id": 6,
     "name": "Undead Guardian",
     "description": "An undead guardian encountered within the chambers. I don't think they're happy.",
     "monster_class": "Boss",
@@ -339,7 +339,7 @@
   },
   {
     "monster_id": 27,
-    "element_id": null,
+    "element_id": 8,
     "name": "Cam, the furry Werewolf",
     "description": "Very furry guy, doesn't look happy to see you. Maybe if you had more green.",
     "monster_class": "Boss",

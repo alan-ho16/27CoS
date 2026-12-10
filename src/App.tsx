@@ -145,7 +145,7 @@ export default function App() {
           )}
 
           <button type="button" onClick={goToTower}>
-            New Game
+            New Game / Continue Game
           </button>
           {player && (
             <button type="button" onClick={() => openEquipment('menu')}>

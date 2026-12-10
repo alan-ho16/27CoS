@@ -835,3 +835,27 @@ def: 0
 element_value: 0
 heal: 200
 image_url: /item/elixir_of_immortality.png
+
+id: 61
+name: Parker's Parking Ticket
+description: Gives you "a lot" of health.
+item_type: consumable
+element_id: null
+hp: 0
+attack: 0
+def: 0
+element_value: 0
+heal: 1
+image_url: /item/ticket.png
+
+id: 62
+name: Jennifer's Cookie Whisk
+description: It makes great cookies.
+item_type: equipment
+element_id: null
+hp: 0
+attack: 16
+def: 0
+element_value: 12
+heal: 0
+image_url: /item/whisk.png
