@@ -92,13 +92,13 @@ function classifyByCombatPower(
   combatPower: number,
   monsterName: string,
 ): MonsterClass {
-  if (combatPower >= 60 && combatPower <= 100) {
+  if (combatPower >= 20 && combatPower <= 40) {
     return 'Minion';
   }
-  if (combatPower >= 250 && combatPower <= 400) {
+  if (combatPower >= 40 && combatPower <= 120) {
     return 'Elite';
   }
-  if (combatPower >= 450 && combatPower <= 650) {
+  if (combatPower >= 120 && combatPower <= 300) {
     return 'Boss';
   }
 
